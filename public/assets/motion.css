@@ -1,0 +1,185 @@
+/* Small, consistent interactions shared across Kwizy's main spaces. */
+:root {
+  --kwizy-motion-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+:where(
+  .portal-btn,
+  .btn-primary,
+  .btn-ghost,
+  .submit-btn,
+  .retry-btn,
+  .btn-back,
+  .back-btn,
+  .theme-toggle-btn,
+  .end-session-btn,
+  .unlock-btn,
+  .launch-btn,
+  .action-btn,
+  .rpt-btn,
+  .rpt-btn-primary,
+  .rpt-btn-danger,
+  .btn-new-quiz,
+  .new-quiz-btn-main,
+  .new-quiz-sidebar-btn,
+  .account-test-button,
+  .account-save-button,
+  .account-delete-button,
+  .account-logout-top,
+  .account-eye,
+  .account-avatar-edit,
+  .kwz-btn-send,
+  .kwz-btn-mic,
+  .flashcard-close,
+  .nav-mobile-toggle,
+  .lang-toggle,
+  .download-btn,
+  .github-btn
+) {
+  transition-property: transform, box-shadow, color, background-color, border-color, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: var(--kwizy-motion-ease);
+}
+
+:where(
+  .quiz-card,
+  .student-card,
+  .results-card,
+  .home-stat-card,
+  .feature-card,
+  .team-card
+) {
+  transition-property: transform, box-shadow, border-color;
+  transition-duration: 220ms;
+  transition-timing-function: var(--kwizy-motion-ease);
+}
+
+:where(.account-panel) {
+  transition-property: box-shadow, border-color;
+  transition-duration: 220ms;
+  transition-timing-function: var(--kwizy-motion-ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(
+    .portal-btn:hover:not(:disabled),
+    .btn-primary:hover:not(:disabled),
+    .btn-ghost:hover:not(:disabled),
+    .submit-btn:hover:not(:disabled),
+    .retry-btn:hover:not(:disabled),
+    .btn-back:hover:not(:disabled),
+    .back-btn:hover:not(:disabled),
+    .theme-toggle-btn:hover:not(:disabled),
+    .end-session-btn:hover:not(:disabled),
+    .unlock-btn:hover:not(:disabled),
+    .launch-btn:hover:not(:disabled),
+    .action-btn:hover:not(:disabled),
+    .rpt-btn:hover:not(:disabled),
+    .rpt-btn-primary:hover:not(:disabled),
+    .rpt-btn-danger:hover:not(:disabled),
+    .btn-new-quiz:hover:not(:disabled),
+    .new-quiz-btn-main:hover:not(:disabled),
+    .new-quiz-sidebar-btn:hover:not(:disabled),
+    .account-test-button:hover:not(:disabled),
+    .account-save-button:hover:not(:disabled),
+    .account-delete-button:hover:not(:disabled),
+    .account-logout-top:hover:not(:disabled),
+    .account-eye:hover:not(:disabled),
+    .account-avatar-edit:hover:not(:disabled),
+    .kwz-btn-send:hover:not(:disabled),
+    .kwz-btn-mic:hover:not(:disabled),
+    .flashcard-close:hover:not(:disabled),
+    .nav-mobile-toggle:hover:not(:disabled),
+    .lang-toggle:hover:not(:disabled),
+    .download-btn:hover:not(:disabled),
+    .github-btn:hover:not(:disabled)
+  ) {
+    transform: translateY(-1px);
+  }
+
+  :where(
+    .quiz-card:hover,
+    .student-card:hover,
+    .results-card:hover,
+    .home-stat-card:hover,
+    .feature-card:hover,
+    .team-card:hover
+  ) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+  }
+
+  .account-panel:hover {
+    border-color: rgba(0, 112, 255, 0.2);
+    box-shadow: 0 9px 24px rgba(24, 24, 27, 0.07);
+  }
+
+  .dark .account-panel:hover {
+    border-color: rgba(96, 165, 250, 0.28);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  }
+
+  .theme-toggle-btn:hover,
+  .end-session-btn:hover:not(:disabled),
+  .btn-ghost:hover:not(:disabled),
+  .retry-btn:hover:not(:disabled),
+  .account-test-button:hover:not(:disabled),
+  .account-delete-button:hover:not(:disabled),
+  .account-logout-top:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .account-eye:hover:not(:disabled),
+  .account-avatar-edit:hover:not(:disabled),
+  .flashcard-close:hover:not(:disabled) {
+    transform: scale(1.05);
+  }
+
+  :where(
+    .portal-btn:active:not(:disabled),
+    .btn-primary:active:not(:disabled),
+    .btn-ghost:active:not(:disabled),
+    .submit-btn:active:not(:disabled),
+    .retry-btn:active:not(:disabled),
+    .btn-back:active:not(:disabled),
+    .back-btn:active:not(:disabled),
+    .theme-toggle-btn:active:not(:disabled),
+    .end-session-btn:active:not(:disabled),
+    .unlock-btn:active:not(:disabled),
+    .launch-btn:active:not(:disabled),
+    .action-btn:active:not(:disabled),
+    .rpt-btn:active:not(:disabled),
+    .rpt-btn-primary:active:not(:disabled),
+    .rpt-btn-danger:active:not(:disabled),
+    .btn-new-quiz:active:not(:disabled),
+    .new-quiz-btn-main:active:not(:disabled),
+    .new-quiz-sidebar-btn:active:not(:disabled),
+    .account-test-button:active:not(:disabled),
+    .account-save-button:active:not(:disabled),
+    .account-delete-button:active:not(:disabled),
+    .account-logout-top:active:not(:disabled),
+    .account-eye:active:not(:disabled),
+    .account-avatar-edit:active:not(:disabled),
+    .kwz-btn-send:active:not(:disabled),
+    .kwz-btn-mic:active:not(:disabled),
+    .flashcard-close:active:not(:disabled),
+    .nav-mobile-toggle:active:not(:disabled),
+    .lang-toggle:active:not(:disabled),
+    .download-btn:active:not(:disabled),
+    .github-btn:active:not(:disabled)
+  ) {
+    transform: translateY(0) scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
