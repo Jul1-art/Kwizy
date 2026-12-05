@@ -1183,6 +1183,67 @@
             border-color: rgba(0, 112, 255, 0.25);
         }
 
+        /* Keep navigation easy to use on portrait tablets before the phone layout starts. */
+        @media (min-width: 769px) and (max-width: 992px) {
+            .navbar {
+                top: max(0.75rem, env(safe-area-inset-top));
+                width: calc(100% - 2rem);
+                padding: 0.75rem 1rem;
+                display: flex;
+                justify-content: space-between;
+                gap: 0.75rem;
+                border-radius: 22px;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: calc(4.5rem + env(safe-area-inset-top));
+                left: 1rem;
+                right: 1rem;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.35rem;
+                padding: 1rem;
+                border-radius: 20px;
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid var(--border);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+                z-index: 999;
+                transform: translateY(-12px);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.25s ease, transform 0.25s ease;
+            }
+
+            .dark .nav-links {
+                background: rgba(17, 17, 17, 0.96);
+            }
+
+            .nav-links.open {
+                display: flex;
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            .nav-link {
+                padding: 0.85rem 1rem;
+                border-radius: 14px;
+                text-align: center;
+                background: var(--bg);
+                font-size: 1rem;
+                font-weight: 600;
+            }
+
+            .nav-link::after { display: none; }
+            .nav-mobile-toggle { display: flex; }
+            .nav-actions { gap: 0.5rem; flex-shrink: 0; }
+            .logo { font-size: 1.1rem; flex-shrink: 0; }
+        }
+
         @media (max-width: 640px) {
             .download-section {
                 padding: 5rem 1.25rem;

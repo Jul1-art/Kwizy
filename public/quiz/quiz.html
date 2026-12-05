@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kwizy — Quiz</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;900&display=swap"
@@ -47,6 +47,7 @@
       background: var(--surface);
       color: var(--primary);
       min-height: 100vh;
+      min-height: 100dvh;
       padding-bottom: env(safe-area-inset-bottom, 0);
       transition: background .4s, color .4s;
       user-select: none;
@@ -922,6 +923,64 @@
       font-size: 1.1rem;
       padding: 1rem 2.5rem;
       flex: none;
+    }
+
+    /* Compact screens keep the controls clear of the browser and system bars. */
+    @media (max-width: 640px) {
+      .topbar {
+        padding: calc(0.65rem + env(safe-area-inset-top, 0px)) 1rem 0.65rem;
+      }
+
+      .topbar-logo { font-size: 0.78rem; }
+      .topbar-right { gap: 0.4rem; }
+
+      .progress-wrap {
+        top: calc(58px + env(safe-area-inset-top, 0px));
+      }
+
+      main {
+        padding: calc(4.75rem + env(safe-area-inset-top, 0px)) 1rem calc(2.5rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      #quiz-header { margin-bottom: 1.5rem; }
+      .quiz-title { font-size: clamp(1.45rem, 6vw, 1.9rem); }
+
+      .q-card {
+        border-radius: 18px;
+        padding: 1.25rem 1rem 1rem;
+      }
+
+      .q-text {
+        font-size: 1.05rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .option-btn { gap: 0.75rem; padding: 0.8rem 0.85rem; }
+      .option-letter { width: 29px; height: 29px; }
+      .nav-row { gap: 0.6rem; margin-top: 1.25rem; }
+      .btn-ghost { gap: 0.35rem; padding: 0.7rem 0.8rem; font-size: 0.78rem; }
+      .btn-primary { padding: 0.85rem 0.75rem; font-size: 0.82rem; }
+
+      #waiting-screen,
+      #error-screen { min-height: 68vh; padding: 1.25rem 0.5rem; }
+
+      #anti-cheat-overlay,
+      #cheat-warn-overlay,
+      #volume-screen,
+      .flashcards-overlay {
+        overflow-y: auto;
+        justify-content: safe center;
+        padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      .flashcards-overlay { height: 100dvh; }
+      .flashcard-close { top: calc(1rem + env(safe-area-inset-top, 0px)); right: 1rem; }
+    }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+      main { padding-right: 2rem; padding-left: 2rem; }
+      .q-card { padding: 1.75rem; }
+      #quiz-header { margin-bottom: 2rem; }
     }
 
   </style>

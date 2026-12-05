@@ -63,6 +63,8 @@
             transition: background 0.5s ease, color 0.5s ease;
             overflow-x: hidden;
             overflow-y: auto;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
         }
 
         /* ---- TOPBAR ---- */
@@ -231,13 +233,13 @@
             }
 
             .portal-btn {
-                min-height: 180px;
+                min-height: clamp(140px, 20vh, 180px);
                 /* Plus grand pour le tactile */
                 padding: 2rem;
             }
 
             .portal-btn:nth-child(3) {
-                min-height: 130px;
+                min-height: clamp(100px, 15vh, 130px);
                 padding: 1.8rem;
             }
 
@@ -277,25 +279,26 @@
             .portal-container {
                 grid-template-columns: 1fr;
                 gap: 0.85rem;
-                padding: 1.5rem;
-                margin-top: 3rem;
+                padding: 1rem 1rem calc(5.5rem + env(safe-area-inset-bottom));
+                margin-top: 2.5rem;
+                max-width: 480px;
             }
 
             .portal-btn {
                 aspect-ratio: auto;
-                min-height: 140px;
-                padding: 1.5rem;
-                border-radius: 20px;
+                min-height: clamp(104px, 14vh, 132px);
+                padding: 1.25rem;
+                border-radius: 18px;
             }
 
             .portal-btn:nth-child(3) {
                 grid-column: span 1;
                 aspect-ratio: auto;
-                min-height: 110px;
+                min-height: 92px;
             }
 
             .btn-title {
-                font-size: 1.35rem;
+                font-size: clamp(1.15rem, 5vw, 1.35rem);
             }
 
             .portal-btn:nth-child(3) .btn-title {
@@ -303,7 +306,7 @@
             }
 
             footer {
-                bottom: 1.5rem;
+                bottom: calc(1rem + env(safe-area-inset-bottom));
                 font-size: 0.5rem;
                 width: 100%;
                 text-align: center;
