@@ -1858,6 +1858,58 @@
     .dark .account-trust-card { color: #6ee7b7; }
     .account-trust-card p { margin: 0; font-size: 11px; line-height: 1.55; }
 
+    .account-panel,
+    .account-hero,
+    .account-logout-top,
+    .account-test-button,
+    .account-save-button,
+    .account-delete-button,
+    .account-eye,
+    .account-avatar-edit,
+    .account-language-toggle button,
+    .account-switch,
+    .account-field input {
+      transition: transform 180ms cubic-bezier(.2,.75,.25,1), box-shadow 200ms ease,
+        border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .account-panel:hover {
+        transform: translateY(-2px);
+        border-color: rgba(0,112,255,.24);
+        box-shadow: 0 12px 28px rgba(24,24,27,.09);
+      }
+      .dark .account-panel:hover {
+        border-color: rgba(96,165,250,.32);
+        box-shadow: 0 14px 30px rgba(0,0,0,.28);
+      }
+      .account-hero:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(0,80,200,.12);
+      }
+      .account-test-button:hover:not(:disabled),
+      .account-save-button:hover:not(:disabled),
+      .account-delete-button:hover:not(:disabled),
+      .account-logout-top:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(15,23,42,.14);
+      }
+      .account-eye:hover:not(:disabled),
+      .account-avatar-edit:hover:not(:disabled),
+      .account-language-toggle button:hover:not([aria-pressed="true"]),
+      .account-switch:hover {
+        transform: scale(1.06);
+      }
+      .account-field input:hover:not(:focus) {
+        border-color: rgba(0,112,255,.48);
+        background: #fff;
+      }
+      .dark .account-field input:hover:not(:focus) {
+        border-color: rgba(96,165,250,.45);
+        background: #09090b;
+      }
+    }
+
     @container (max-width: 900px) {
       .account-layout { grid-template-columns: minmax(0, 1fr); }
       .account-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3384,7 +3436,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
   </style>
-  <link rel="stylesheet" href="../assets/motion.css?v=2">
+  <link rel="stylesheet" href="../assets/motion.css?v=3">
 </head>
 
 <body class="bg-surface text-primary dark:bg-[#0a0a0a] dark:text-white min-h-screen overflow-auto">
