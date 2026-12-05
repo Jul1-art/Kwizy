@@ -55,12 +55,14 @@
             color: var(--text);
             font-family: 'Inter', sans-serif;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             transition: background 0.5s ease, color 0.5s ease;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         /* ---- TOPBAR ---- */
@@ -259,10 +261,6 @@
                 font-size: 1rem;
             }
 
-            /* Dézoom à 80% sur tablette */
-            body {
-                zoom: 0.80;
-            }
         }
 
         /* ---- RESPONSIVE MOBILE ---- */

@@ -3,8 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kwizy - Espace Professeurs</title>
   <link rel="icon" type="image/png" href="../assets/icon-192.png">
   <link rel="manifest" href="../manifest.json">
@@ -863,6 +862,15 @@
     #mob-nav-bar {
       background: #ffffff;
       border-top: 1px solid rgba(0, 0, 0, 0.07);
+      display: flex;
+      height: 68px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* The compiled utility sheet does not include the xl:hidden utility.
+       Keep the mobile navigation responsive when the window is resized. */
+    @media (min-width: 1280px) {
+      #mob-nav-bar { display: none !important; }
     }
 
     .dark #mob-nav-bar {
@@ -1076,10 +1084,6 @@
         padding-bottom: 0 !important;
       }
 
-      /* Dézoom à 70% sur tablette */
-      body {
-        zoom: 0.8;
-      }
     }
 
     /* Mobile (< 768px) */
@@ -5075,6 +5079,45 @@
       // La génération IA est désormais entièrement gérée par KwizyEngine.js dans le dossier AI.
     };
 
+    function syncMainScrollLayout() {
+      const mainScroll = document.getElementById('main-scroll');
+      if (!mainScroll) return;
+
+      const width = window.innerWidth;
+      const isEditor = state.activeTab === 'Editor';
+      const isAI = state.activeTab === 'AI Generator';
+      const isDarkEditor = isEditor && document.documentElement.classList.contains('dark');
+
+      if (isEditor || isAI) {
+        mainScroll.style.padding = '0';
+        mainScroll.style.overflow = 'auto';
+        mainScroll.style.background = isDarkEditor ? '#000' : '';
+        return;
+      }
+
+      mainScroll.style.background = '';
+      if (width < 640) {
+        mainScroll.style.padding = state.activeTab === 'Home' ? '0' : '0.75rem';
+      } else if (width < 1280) {
+        mainScroll.style.padding = '1.5rem';
+      } else {
+        mainScroll.style.padding = ['My Quizzes', 'Trash', 'Student Reports'].includes(state.activeTab)
+          ? '12px'
+          : '1.5rem 2rem';
+      }
+
+      mainScroll.style.overflow = width >= 768 && ['My Quizzes', 'Trash', 'Student Reports'].includes(state.activeTab)
+        ? 'hidden'
+        : 'auto';
+    }
+
+    // Keep inline layout styles in sync when the user resizes the browser.
+    // CSS breakpoints alone cannot override these inline padding/overflow values.
+    if (!window._mainScrollResizeInited) {
+      window._mainScrollResizeInited = true;
+      window.addEventListener('resize', syncMainScrollLayout, { passive: true });
+    }
+
     function render() {
       localStorage.setItem('kwizyActiveTab', state.activeTab);
       if (state.activeQuizId) {
@@ -5164,36 +5207,7 @@
       const rightSidebarContainer = document.getElementById('right-sidebar-container');
       if (rightSidebarContainer) rightSidebarContainer.style.background = isDarkEditor ? '#000' : '';
       if (mainAppWrapper) mainAppWrapper.style.transition = isDarkEditor ? 'none' : '';
-      const mainScroll = document.getElementById('main-scroll');
-      if (mainScroll) {
-        if (state.activeTab === 'Editor' || state.activeTab === 'AI Generator') {
-          mainScroll.style.padding = '0';
-          mainScroll.style.overflow = 'auto';
-          mainScroll.style.background = isDarkEditor ? '#000' : '';
-        } else {
-          mainScroll.style.background = '';
-          // Responsive padding avec gestion de la barre système en bas
-          if (window.innerWidth < 640) {
-            // Mobile Home/AI : pas de padding sur les côtés, plein écran
-            if (state.activeTab === 'Home') {
-              mainScroll.style.padding = '0';
-            } else {
-              mainScroll.style.padding = '0.75rem';
-            }
-          } else if (window.innerWidth < 1280) {
-            mainScroll.style.padding = '1.5rem';
-          } else {
-            // PC : léger espace entre la sidebar/topbar et le contenu (même fond des deux côtés, pas de vraie séparation)
-            mainScroll.style.padding = ['My Quizzes', 'Trash', 'Student Reports'].includes(state.activeTab) ? '12px' : '1.5rem 2rem';
-          }
-
-          if (window.innerWidth >= 768 && ['My Quizzes', 'Trash', 'Student Reports'].includes(state.activeTab)) {
-            mainScroll.style.overflow = 'hidden';
-          } else {
-            mainScroll.style.overflow = 'auto';
-          }
-        }
-      }
+      syncMainScrollLayout();
 
       document.getElementById('notification-container').innerHTML = state.notification ? `
         <div class="fixed bottom-8 right-8 ${state.notification.type === 'error' ? 'bg-red-600' : state.notification.type === 'info' ? 'bg-blue-600' : 'bg-black dark:bg-white dark:text-black'} text-white px-6 py-3 font-bold uppercase tracking-widest text-[11px] z-[100] fade-in shadow-2xl">
@@ -5706,9 +5720,6 @@
     }
 
     function renderMobileNav(t) {
-      // Don't render mobile navigation on large (desktop) screens
-      if (typeof window !== 'undefined' && window.innerWidth >= 1280) return '';
-
       const items = [
         { id: 'Home', label: t.home, icon: 'fa-house' },
         { id: 'My Quizzes', label: t.quizzes, icon: 'fa-folder-open' },

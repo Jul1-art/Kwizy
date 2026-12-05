@@ -3,8 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kwizy — Accès Élève</title>
   <link rel="manifest" href="../manifest.json">
   <link rel="icon" type="image/png" href="../assets/icon-192.png">
@@ -51,6 +50,7 @@
       background: var(--surface);
       color: var(--primary);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -382,12 +382,6 @@
       opacity: 1;
     }
 
-    /* ---- Tablette uniquement : dézoom à 80% ---- */
-    @media (min-width: 768px) and (max-width: 1279px) {
-      body {
-        zoom: 0.80;
-      }
-    }
   </style>
 </head>
 
