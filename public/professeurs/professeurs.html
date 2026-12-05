@@ -1858,6 +1858,21 @@
     .dark .account-trust-card { color: #6ee7b7; }
     .account-trust-card p { margin: 0; font-size: 11px; line-height: 1.55; }
 
+    /* Keep every account button visibly responsive to pointer hover. */
+    .account-page button:not(:disabled) {
+      transition: transform 180ms cubic-bezier(.2,.75,.25,1),
+        box-shadow 180ms ease, filter 180ms ease, background-color 180ms ease,
+        border-color 180ms ease, color 180ms ease;
+    }
+    .account-page .account-language-toggle button:hover:not([aria-pressed="true"]) {
+      background: rgba(0,112,255,.09);
+      color: #0063e6;
+    }
+    .dark .account-page .account-language-toggle button:hover:not([aria-pressed="true"]) {
+      background: rgba(96,165,250,.14);
+      color: #93c5fd;
+    }
+
     .account-panel,
     .account-hero,
     .account-logout-top,
@@ -1874,6 +1889,19 @@
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .account-page button:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(15,23,42,.14);
+        filter: brightness(1.035);
+      }
+      .dark .account-page button:not(:disabled):hover {
+        box-shadow: 0 9px 20px rgba(0,0,0,.3);
+      }
+      .account-page button:not(:disabled):active {
+        transform: translateY(0) scale(.97);
+        box-shadow: none;
+        filter: brightness(.98);
+      }
       .account-panel:hover {
         transform: translateY(-2px);
         border-color: rgba(0,112,255,.24);
@@ -3436,7 +3464,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
   </style>
-  <link rel="stylesheet" href="../assets/motion.css?v=3">
+  <link rel="stylesheet" href="../assets/motion.css?v=4">
 </head>
 
 <body class="bg-surface text-primary dark:bg-[#0a0a0a] dark:text-white min-h-screen overflow-auto">

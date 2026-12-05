@@ -1,4 +1,4 @@
-const CACHE = 'kwizy-v27';
+const CACHE = 'kwizy-v28';
 const ASSETS = [
   'index.html',
   'manifest.json',
@@ -6,7 +6,7 @@ const ASSETS = [
   'assets/icon-512.png',
   'AI/KwizyEngine.js',
   'assets/kwizy-loader.js',
-  'assets/motion.css?v=3',
+  'assets/motion.css?v=4',
 
   // Espace professeurs (professeurs.html exclu du cache pour toujours charger la dernière version)
   'professeurs/inscription.html',
