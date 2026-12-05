@@ -1754,6 +1754,146 @@
       }
     }
 
+    /* ---- ACCOUNT PAGE ---- */
+    .account-page {
+      width: 100%;
+      max-width: 1160px;
+      min-width: 0;
+      margin: 0 auto;
+      padding: clamp(14px, 2.2vw, 30px);
+      color: #18181b;
+      container-type: inline-size;
+    }
+
+    .dark .account-page { color: #fafafa; }
+    .account-page, .account-page * { min-width: 0; }
+    .account-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .account-eyebrow { color: #0070ff; font-size: 10px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 7px; }
+    .account-title { margin: 0; font-size: clamp(25px, 3vw, 34px); line-height: 1.1; font-weight: 900; letter-spacing: -.04em; }
+    .account-subtitle { margin: 8px 0 0; color: #71717a; font-size: 13px; line-height: 1.5; }
+    .dark .account-subtitle { color: #a1a1aa; }
+    .account-logout-top { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 14px; border: 1px solid #e4e4e7; border-radius: 13px; background: #fff; color: #52525b; font-size: 12px; font-weight: 800; cursor: pointer; transition: .18s ease; }
+    .account-logout-top:hover { border-color: #fecaca; background: #fff1f2; color: #e11d48; }
+    .dark .account-logout-top { border-color: rgba(255,255,255,.1); background: #131313; color: #d4d4d8; }
+    .account-hero { display: flex; align-items: center; gap: 18px; position: relative; overflow: hidden; margin-bottom: 18px; padding: 22px; border: 1px solid rgba(0,112,255,.18); border-radius: 22px; background: radial-gradient(circle at 88% 15%, rgba(99,102,241,.18), transparent 32%), linear-gradient(120deg, #eff6ff, #f8fafc 68%, #f5f3ff); }
+    .dark .account-hero { border-color: rgba(59,130,246,.25); background: radial-gradient(circle at 88% 15%, rgba(99,102,241,.18), transparent 32%), linear-gradient(120deg, #101c2e, #111318 68%, #171323); }
+    .account-avatar-wrap { position: relative; flex: 0 0 auto; }
+    .account-avatar { display: grid; place-items: center; width: 72px; height: 72px; overflow: hidden; border: 3px solid rgba(255,255,255,.92); border-radius: 22px; background: linear-gradient(135deg,#0070ff,#6257e8); color: #fff; font-size: 28px; font-weight: 900; box-shadow: 0 8px 24px rgba(0,80,200,.22); }
+    .dark .account-avatar { border-color: rgba(255,255,255,.16); }
+    .account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .account-avatar-edit { position: absolute; right: -7px; bottom: -7px; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid #fff; border-radius: 50%; background: #0070ff; color: #fff; cursor: pointer; }
+    .dark .account-avatar-edit { border-color: #111318; }
+    .account-hero-copy { flex: 1; }
+    .account-hero-kicker { display: inline-flex; align-items: center; gap: 6px; color: #2563eb; font-size: 10px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .dark .account-hero-kicker { color: #60a5fa; }
+    .account-hero-name { margin: 5px 0 3px; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.2; font-weight: 900; letter-spacing: -.03em; overflow-wrap: anywhere; }
+    .account-hero-email { color: #71717a; font-size: 13px; overflow-wrap: anywhere; }
+    .dark .account-hero-email { color: #a1a1aa; }
+    .account-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, .8fr); align-items: start; gap: 18px; }
+    .account-main, .account-aside { display: grid; align-content: start; gap: 18px; min-width: 0; }
+    .account-panel { min-width: 0; padding: clamp(16px, 2vw, 23px); border: 1px solid #e4e4e7; border-radius: 20px; background: #fff; box-shadow: 0 5px 18px rgba(24,24,27,.035); }
+    .dark .account-panel { border-color: rgba(255,255,255,.09); background: #131313; box-shadow: 0 8px 28px rgba(0,0,0,.16); }
+    .account-panel-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+    .account-panel-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 auto; border-radius: 12px; background: rgba(0,112,255,.09); color: #0070ff; }
+    .account-panel-title { margin: 0; font-size: 15px; font-weight: 900; letter-spacing: -.01em; }
+    .account-panel-desc { margin: 4px 0 0; color: #71717a; font-size: 11px; line-height: 1.5; }
+    .dark .account-panel-desc { color: #a1a1aa; }
+    .account-section-label { padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid #f4f4f5; color: #a1a1aa; font-size: 9px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .dark .account-section-label { border-color: rgba(255,255,255,.07); color: #71717a; }
+    .account-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .account-fields { display: grid; gap: 14px; }
+    .account-field label { display: block; margin-bottom: 7px; color: #52525b; font-size: 10px; font-weight: 800; }
+    .dark .account-field label { color: #d4d4d8; }
+    .account-field input { display: block; width: 100%; height: 46px; padding: 0 13px; border: 1px solid #e4e4e7; border-radius: 12px; outline: none; background: #fafafa; color: #18181b; font-size: 13px; transition: border-color .16s, box-shadow .16s, background .16s; }
+    .account-field input:focus { border-color: #0070ff; background: #fff; box-shadow: 0 0 0 3px rgba(0,112,255,.1); }
+    .dark .account-field input { border-color: rgba(255,255,255,.1); background: #0b0b0c; color: #fafafa; }
+    .dark .account-field input:focus { background: #080808; box-shadow: 0 0 0 3px rgba(0,112,255,.18); }
+    .account-password-control { position: relative; }
+    .account-password-control input { padding-right: 48px; }
+    .account-eye { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 9px; background: transparent; color: #a1a1aa; cursor: pointer; }
+    .account-eye:hover { color: #0070ff; background: rgba(0,112,255,.07); }
+    .account-mistral-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 7px; }
+    .account-mistral-head label { margin: 0; }
+    .account-mistral-link { flex: 0 0 auto; color: #0070ff; font-size: 10px; font-weight: 800; text-decoration: none; }
+    .account-mistral-link:hover { text-decoration: underline; }
+    .account-key-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
+    .account-key-row .account-field input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .account-test-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 0 13px; border: 1px solid rgba(0,112,255,.22); border-radius: 12px; background: rgba(0,112,255,.08); color: #0063e6; font-size: 11px; font-weight: 900; white-space: nowrap; cursor: pointer; }
+    .account-test-button:hover { background: rgba(0,112,255,.14); }
+    .account-help { margin: 8px 0 0; color: #71717a; font-size: 10px; line-height: 1.55; }
+    .dark .account-help { color: #a1a1aa; }
+    .account-divider { height: 1px; margin: 20px 0 16px; background: #f4f4f5; }
+    .dark .account-divider { background: rgba(255,255,255,.07); }
+    .account-form-footer { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding-top: 18px; margin-top: 18px; border-top: 1px solid #f4f4f5; }
+    .dark .account-form-footer { border-color: rgba(255,255,255,.07); }
+    .account-save-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #0070ff; color: #fff; font-size: 11px; font-weight: 900; cursor: pointer; box-shadow: 0 5px 14px rgba(0,112,255,.2); transition: transform .16s, background .16s; }
+    .account-save-button:hover { background: #005ce6; transform: translateY(-1px); }
+    .account-pref-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f4f4f5; }
+    .account-pref-row:first-of-type { padding-top: 0; }
+    .account-pref-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .dark .account-pref-row { border-color: rgba(255,255,255,.07); }
+    .account-pref-copy { display: flex; align-items: flex-start; gap: 10px; }
+    .account-pref-copy > i { width: 18px; margin-top: 2px; color: #71717a; text-align: center; }
+    .account-pref-name { font-size: 12px; font-weight: 800; }
+    .account-pref-hint { margin-top: 3px; color: #a1a1aa; font-size: 10px; line-height: 1.4; }
+    .account-language-toggle { display: inline-flex; flex: 0 0 auto; gap: 3px; padding: 3px; border: 1px solid #e4e4e7; border-radius: 11px; background: #f4f4f5; }
+    .dark .account-language-toggle { border-color: rgba(255,255,255,.08); background: #09090b; }
+    .account-language-toggle button { min-width: 38px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #71717a; font-size: 10px; font-weight: 900; cursor: pointer; }
+    .account-language-toggle button[aria-pressed="true"] { background: #fff; color: #0070ff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .dark .account-language-toggle button[aria-pressed="true"] { background: #27272a; color: #60a5fa; }
+    .account-switch { position: relative; width: 46px; height: 26px; flex: 0 0 auto; border: 0; border-radius: 99px; background: #d4d4d8; cursor: pointer; transition: background .18s; }
+    .account-switch[aria-checked="true"] { background: #0070ff; }
+    .account-switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .18s; }
+    .account-switch[aria-checked="true"]::after { transform: translateX(20px); }
+    .account-danger-panel { border-color: rgba(239,68,68,.2); }
+    .dark .account-danger-panel { border-color: rgba(239,68,68,.28); }
+    .account-danger-panel .account-panel-icon { background: rgba(239,68,68,.09); color: #ef4444; }
+    .account-danger-copy { margin: -6px 0 16px 50px; color: #71717a; font-size: 11px; line-height: 1.55; }
+    .dark .account-danger-copy { color: #a1a1aa; }
+    .account-danger-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; padding: 14px; border: 1px solid rgba(239,68,68,.14); border-radius: 14px; background: #fff7f7; }
+    .dark .account-danger-box { border-color: rgba(239,68,68,.18); background: rgba(127,29,29,.09); }
+    .account-delete-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; border: 0; border-radius: 12px; background: #dc2626; color: #fff; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
+    .account-delete-button:hover { background: #b91c1c; }
+    .account-trust-card { display: flex; align-items: flex-start; gap: 11px; padding: 14px; border: 1px solid rgba(16,185,129,.16); border-radius: 14px; background: rgba(16,185,129,.05); color: #047857; }
+    .dark .account-trust-card { color: #6ee7b7; }
+    .account-trust-card p { margin: 0; font-size: 11px; line-height: 1.55; }
+
+    @container (max-width: 900px) {
+      .account-layout { grid-template-columns: minmax(0, 1fr); }
+      .account-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .account-layout { grid-template-columns: minmax(0, 1fr); }
+      .account-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .account-page { padding: 12px; }
+      .account-heading { align-items: flex-start; }
+      .account-heading .account-logout-top { width: 42px; min-width: 42px; padding: 0; font-size: 0; }
+      .account-heading .account-logout-top i { font-size: 15px; }
+      .account-hero { gap: 13px; padding: 16px; border-radius: 18px; }
+      .account-avatar { width: 58px; height: 58px; border-radius: 18px; font-size: 22px; }
+      .account-aside { grid-template-columns: minmax(0, 1fr); }
+      .account-field-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .account-key-row { grid-template-columns: minmax(0, 1fr); }
+      .account-test-button { width: 100%; }
+      .account-form-footer { display: grid; justify-content: stretch; }
+      .account-form-footer .account-help { margin: 0; }
+      .account-save-button { width: 100%; }
+      .account-danger-copy { margin-left: 0; }
+      .account-delete-button { width: 100%; }
+      .account-danger-box { grid-template-columns: minmax(0, 1fr); }
+      .account-panel { border-radius: 17px; }
+    }
+
+    @media (max-width: 360px) {
+      .account-hero { align-items: flex-start; }
+      .account-avatar { width: 50px; height: 50px; border-radius: 15px; }
+      .account-language-toggle button { min-width: 34px; }
+    }
+
     /* ---- QUIZ LIST HEADER RESPONSIVE ---- */
     .quiz-header {
       display: flex;
@@ -3368,6 +3508,15 @@
         password: "New Password",
         mistralApiKey: "Mistral AI API Key",
         mistralApiKeyHint: "Used for AI quiz generation, corrections, and interactive assistant.",
+        testMistralKey: "Test key",
+        testingMistralKey: "Testing…",
+        mistralKeyRequired: "Enter an API key first.",
+        mistralChecking: "Checking the key with Mistral AI…",
+        mistralKeyValid: "Your key is valid and ready to use.",
+        mistralKeySaved: "Mistral API key validated and saved.",
+        mistralKeyInvalid: "Invalid or unauthorized API key.",
+        mistralKeyRequestFailed: "Mistral returned HTTP {status}.",
+        mistralKeyNetworkError: "Could not connect to Mistral AI.",
         saveChanges: "Save Changes",
         deleteAccount: "Delete Account",
         lastSaved: "Saved just now",
@@ -3553,6 +3702,15 @@
         password: "Nouveau Mot de passe",
         mistralApiKey: "Clé API Mistral AI",
         mistralApiKeyHint: "Utilisée pour la génération de quiz par IA, l'analyse pédagogique et l'assistant interactif.",
+        testMistralKey: "Tester la clé",
+        testingMistralKey: "Test en cours…",
+        mistralKeyRequired: "Veuillez d'abord saisir une clé API.",
+        mistralChecking: "Vérification de la clé auprès de Mistral AI…",
+        mistralKeyValid: "Votre clé est valide et prête à être utilisée.",
+        mistralKeySaved: "Clé API Mistral vérifiée et enregistrée.",
+        mistralKeyInvalid: "Clé API invalide ou non autorisée.",
+        mistralKeyRequestFailed: "Mistral a renvoyé une erreur HTTP {status}.",
+        mistralKeyNetworkError: "Impossible de joindre Mistral AI.",
         saveChanges: "Enregistrer les modifications",
         deleteAccount: "Supprimer le compte",
         lastSaved: "Sauvegardé à l'instant",
@@ -3658,6 +3816,33 @@
         logoutConfirm: "Êtes-vous sûr de vouloir vous déconnecter ?",
         confirmLogoutBtn: "Se déconnecter"
       }
+    };
+
+    const captureAccountDraft = () => {
+      const page = document.querySelector('.account-page');
+      if (!page) return null;
+      const form = page.querySelector('form');
+      const fields = {};
+      if (form) {
+        Array.from(form.elements).forEach(field => {
+          if (field.name) fields[field.name] = field.value;
+        });
+      }
+      return { fields, deletePassword: page.querySelector('#delete-password')?.value || '' };
+    };
+
+    const restoreAccountDraft = (draft) => {
+      if (!draft) return;
+      const page = document.querySelector('.account-page');
+      const form = page?.querySelector('form');
+      if (form) {
+        Object.entries(draft.fields).forEach(([name, value]) => {
+          const field = form.elements.namedItem(name);
+          if (field) field.value = value;
+        });
+      }
+      const deletePassword = page?.querySelector('#delete-password');
+      if (deletePassword) deletePassword.value = draft.deletePassword;
     };
 
     const actions = {
@@ -4765,7 +4950,13 @@
                 localStorage.removeItem('kwizy-mistral-key');
               }
             }
-            state.currentUser = { ...state.currentUser, ...(result.user || {}), name: result.user?.name ?? data.name, nickname: result.user?.nickname ?? data.nickname };
+            state.currentUser = {
+              ...state.currentUser,
+              ...(result.user || {}),
+              name: result.user?.name ?? data.name,
+              nickname: result.user?.nickname ?? data.nickname,
+              email: result.user?.email ?? data.email
+            };
             localStorage.setItem('kwizySession', JSON.stringify(state.currentUser));
             actions.showNotification("Compte mis à jour !");
             render();
@@ -4782,22 +4973,24 @@
         const key = (input ? input.value : localStorage.getItem('kwizy-mistral-key') || '').trim();
         const btn = document.getElementById('btn-test-mistral');
         const statusEl = document.getElementById('mistral-test-status');
+        const t = dict[state.lang];
+        const setStatus = (message, color) => {
+          if (!statusEl) return;
+          statusEl.className = `mt-2 text-xs min-h-[18px] ${color}`;
+          statusEl.textContent = message;
+        };
 
         if (!key) {
-          if (statusEl) {
-            statusEl.innerHTML = '<span class="text-amber-500 font-semibold flex items-center gap-1.5"><i class="fas fa-circle-exclamation"></i> Veuillez saisir une clé d\'abord.</span>';
-          }
-          actions.showNotification("Veuillez saisir une clé API Mistral.", "warning");
+          setStatus(t.mistralKeyRequired, 'text-amber-600 font-semibold');
+          actions.showNotification(t.mistralKeyRequired, "warning");
           return;
         }
 
         if (btn) {
           btn.disabled = true;
-          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Test en cours…';
+          btn.textContent = t.testingMistralKey;
         }
-        if (statusEl) {
-          statusEl.innerHTML = '<span class="text-zinc-400 flex items-center gap-1.5"><i class="fas fa-spinner fa-spin"></i> Vérification de la clé auprès de Mistral AI…</span>';
-        }
+        setStatus(t.mistralChecking, 'text-zinc-500');
 
         try {
           const res = await fetch('https://api.mistral.ai/v1/models', {
@@ -4810,28 +5003,22 @@
 
           if (res.ok) {
             localStorage.setItem('kwizy-mistral-key', key);
-            if (statusEl) {
-              statusEl.innerHTML = '<span class="text-emerald-500 font-semibold flex items-center gap-1.5"><i class="fas fa-circle-check"></i> Clé valide et fonctionnelle ! Sauvegardée.</span>';
-            }
-            actions.showNotification("Clé API Mistral valide et connectée !", "success");
+            setStatus(t.mistralKeyValid, 'text-emerald-600 font-semibold');
+            actions.showNotification(t.mistralKeySaved, "success");
           } else {
-            const errData = await res.json().catch(() => ({}));
-            const msg = errData.message || (res.status === 401 ? "Clé invalide ou non autorisée (401)" : `Erreur HTTP ${res.status}`);
-            if (statusEl) {
-              statusEl.innerHTML = `<span class="text-rose-500 font-semibold flex items-center gap-1.5"><i class="fas fa-circle-xmark"></i> Échec : ${msg}</span>`;
-            }
-            actions.showNotification(`Clé invalide : ${msg}`, "error");
+            const msg = res.status === 401 || res.status === 403
+              ? t.mistralKeyInvalid
+              : t.mistralKeyRequestFailed.replace('{status}', String(res.status));
+            setStatus(msg, 'text-rose-600 font-semibold');
+            actions.showNotification(msg, "error");
           }
         } catch (e) {
-          const msg = e.message || "Erreur de connexion";
-          if (statusEl) {
-            statusEl.innerHTML = `<span class="text-rose-500 font-semibold flex items-center gap-1.5"><i class="fas fa-circle-xmark"></i> Erreur réseau : ${msg}</span>`;
-          }
-          actions.showNotification(`Erreur de connexion : ${msg}`, "error");
+          setStatus(t.mistralKeyNetworkError, 'text-rose-600 font-semibold');
+          actions.showNotification(t.mistralKeyNetworkError, "error");
         } finally {
           if (btn) {
             btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-plug-circle-check"></i> Tester la clé';
+            btn.textContent = t.testMistralKey;
           }
         }
       },
@@ -4897,16 +5084,20 @@
       },
 
       toggleTheme: () => {
+        const accountDraft = captureAccountDraft();
         state.theme = state.theme === 'light' ? 'dark' : 'light';
         localStorage.setItem('kwizyTheme', state.theme);
         render();
+        restoreAccountDraft(accountDraft);
       },
 
       toggleLang: () => {
+        const accountDraft = captureAccountDraft();
         state.lang = state.lang === 'fr' ? 'en' : 'fr';
         localStorage.setItem('kwizy-lang', state.lang);
         document.documentElement.lang = state.lang;
         render();
+        restoreAccountDraft(accountDraft);
       },
 
       togglePassword: (id) => {
@@ -7812,142 +8003,213 @@ RÈGLES :
     }
 
     function renderAccount(t) {
-      const user = state.currentUser;
-      const firstLetter = (user?.name || user?.email || 'U').charAt(0).toUpperCase();
+      const user = state.currentUser || {};
+      const escapeHtml = value => String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+      const displayName = user.name || user.nickname || (state.lang === 'fr' ? 'Enseignant' : 'Teacher');
+      const firstLetter = String(displayName).trim().charAt(0).toUpperCase() || 'U';
+      const email = user.email || '';
+      const avatar = user.avatar
+        ? `<img src="${escapeHtml(user.avatar)}" alt="${escapeHtml(displayName)}">`
+        : `<span>${escapeHtml(firstLetter)}</span>`;
+      const isFr = state.lang === 'fr';
+      const getKeyLabel = isFr ? 'Obtenir une clé ↗' : 'Get an API key ↗';
+      const keyTestLabel = isFr ? 'Tester la clé' : 'Test key';
+      const privateLabel = isFr ? 'Profil enseignant' : 'Teacher profile';
+      const privateHint = isFr ? 'Votre espace, vos préférences.' : 'Your workspace, your preferences.';
+      const languageLabel = isFr ? 'Langue' : 'Language';
+      const languageHint = isFr ? 'Choisissez la langue de l’interface.' : 'Choose the interface language.';
+      const themeHint = isFr ? 'Adaptez l’interface à votre environnement.' : 'Adjust the interface to your environment.';
+      const securityTitle = isFr ? 'Sécurité et confidentialité' : 'Security and privacy';
+      const securityHint = isFr
+        ? 'Votre clé Mistral est enregistrée dans ce navigateur et utilisée pour les fonctionnalités IA.'
+        : 'Your Mistral key is stored in this browser and used for AI features.';
+      const passwordSection = isFr ? 'Changer le mot de passe' : 'Change password';
+      const profileSection = isFr ? 'Informations personnelles' : 'Personal information';
+      const saveHint = isFr ? 'Vos changements seront appliqués à votre compte.' : 'Your changes will be applied to your account.';
+      const avatarHint = isFr ? 'Modifier la photo de profil' : 'Change profile picture';
+      const returnToSettings = isFr ? 'PARAMÈTRES' : 'SETTINGS';
+
       return `
-        <div class="w-full fade-in flex gap-6 mob-full-col mob-auto-h" style="height:85vh">
-
-          <!-- SIDEBAR -->
-          <div class="hidden md:flex flex-col gap-4 w-64 shrink-0 bg-white dark:bg-[#131313] border border-zinc-100 dark:border-white/10 rounded-2xl p-4 shadow-sm h-full">
-            <div class="flex flex-col items-center text-center px-2 py-4 border-b border-zinc-100 dark:border-white/10">
-              <div class="w-14 h-14 rounded-2xl bg-secondary/10 border border-secondary/20 flex items-center justify-center mb-3 font-black text-2xl text-secondary">${firstLetter}</div>
-              <p class="font-bold text-sm text-zinc-900 dark:text-white truncate w-full">${user?.name || user?.nickname || 'Enseignant'}</p>
-              <p class="text-xs text-zinc-400 truncate w-full mt-0.5">${user?.email || ''}</p>
-            </div>
+        <div class="account-page fade-in">
+          <header class="account-heading">
             <div>
-              <p class="text-[9px] font-black uppercase tracking-widest text-zinc-400 px-1 mb-2">${t.general}</p>
-              <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-secondary font-bold bg-secondary/10 select-none">
-                <i data-lucide="user" size="15"></i><span class="truncate">${t.account}</span>
-              </div>
+              <p class="account-eyebrow">${returnToSettings}</p>
+              <h1 class="account-title">${t.account}</h1>
+              <p class="account-subtitle">${privateHint}</p>
             </div>
-            <div class="mt-auto">
-              <button onclick="actions.logout()" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors">
-                <i data-lucide="log-out" size="15"></i> ${t.logout || 'Se déconnecter'}
+            <button type="button" onclick="actions.logout()" class="account-logout-top" aria-label="${t.logout || (isFr ? 'Déconnexion' : 'Sign out')}">
+              <i data-lucide="log-out" size="15"></i>${t.logout || (isFr ? 'Déconnexion' : 'Sign out')}
+            </button>
+          </header>
+
+          <section class="account-hero" aria-label="${privateLabel}">
+            <div class="account-avatar-wrap">
+              <div class="account-avatar">${avatar}</div>
+              <button type="button" class="account-avatar-edit" title="${avatarHint}" aria-label="${avatarHint}" onclick="document.getElementById('account-avatar-input').click()">
+                <i data-lucide="camera" size="13"></i>
               </button>
+              <input id="account-avatar-input" type="file" accept="image/*" hidden onchange="actions.handleAvatarUpload(event)">
             </div>
-          </div>
-
-          <!-- MAIN CONTENT -->
-          <div class="flex-1 flex flex-col gap-4 overflow-y-auto pb-4">
-
-            <!-- HEADER -->
-            <div class="flex items-center gap-3 bg-white dark:bg-[#131313] border border-zinc-100 dark:border-white/10 rounded-2xl p-4 shadow-sm shrink-0">
-              <h2 class="text-xl md:text-2xl font-black font-display text-zinc-900 dark:text-white">${t.account}</h2>
+            <div class="account-hero-copy">
+              <span class="account-hero-kicker"><i data-lucide="badge-check" size="13"></i>${privateLabel}</span>
+              <h2 class="account-hero-name">${escapeHtml(displayName)}</h2>
+              <p class="account-hero-email">${escapeHtml(email)}</p>
             </div>
+          </section>
 
-            <!-- PRÉFÉRENCES -->
-            <div class="bg-white dark:bg-[#131313] border border-zinc-100 dark:border-white/10 rounded-2xl p-5 shadow-sm shrink-0">
-              <p class="text-[9px] font-black uppercase tracking-widest text-zinc-400 mb-4">${t.profile}</p>
-              <div class="space-y-3">
-                <div class="flex items-center justify-between p-4 bg-zinc-50 dark:bg-[#1C1C1C] rounded-xl border border-zinc-100 dark:border-white/10">
-                  <div class="flex items-center gap-3"><i data-lucide="globe" class="text-zinc-500 dark:text-zinc-300"></i><span class="font-bold text-zinc-900 dark:text-white text-sm">Français / English</span></div>
-                  <div onclick="actions.toggleLang()" class="flex items-center bg-zinc-200 dark:bg-zinc-800 rounded-lg p-1 cursor-pointer">
-                    <div class="px-4 py-1 text-xs font-bold rounded-md transition-all ${state.lang === 'fr' ? 'bg-white dark:bg-zinc-600 text-black dark:text-white shadow-sm' : 'text-zinc-500'}">FR</div>
-                    <div class="px-4 py-1 text-xs font-bold rounded-md transition-all ${state.lang === 'en' ? 'bg-white dark:bg-zinc-600 text-black dark:text-white shadow-sm' : 'text-zinc-500'}">EN</div>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between p-4 bg-zinc-50 dark:bg-[#1C1C1C] rounded-xl border border-zinc-100 dark:border-white/10">
-                  <div class="flex items-center gap-3"><i class="fas ${state.theme === 'dark' ? 'fa-moon' : 'fa-sun'} text-zinc-500 dark:text-zinc-300" style="font-size:15px"></i><span class="font-bold text-zinc-900 dark:text-white text-sm">${state.theme === 'dark' ? t.darkMode : t.lightMode}</span></div>
-                  <div onclick="actions.toggleTheme()" class="w-11 h-6 rounded-full relative cursor-pointer transition-colors ${state.theme === 'dark' ? 'bg-secondary' : 'bg-zinc-300 dark:bg-zinc-600'}">
-                    <div class="absolute top-1 w-4 h-4 bg-white rounded-full shadow-sm transition-all ${state.theme === 'dark' ? 'right-1' : 'left-1'}"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-5 pt-5 border-t border-zinc-100 dark:border-white/5 hide-on-pc">
-                <button onclick="actions.logout()" class="w-full flex items-center justify-center gap-3 py-4 bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-red-100 transition-all">
-                  <i data-lucide="log-out" size="18"></i> ${t.logout || 'Se déconnecter'}
-                </button>
-              </div>
-            </div>
-
-            <!-- PARAMÈTRES DU COMPTE -->
-            <div class="bg-white dark:bg-[#131313] border border-zinc-100 dark:border-white/10 rounded-2xl p-5 shadow-sm shrink-0">
-              <p class="text-[9px] font-black uppercase tracking-widest text-zinc-400 mb-5">${t.accountSettings}</p>
-              <form onsubmit="actions.updateAccount(event)" class="space-y-5">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <div class="account-layout">
+            <div class="account-main">
+              <section class="account-panel">
+                <div class="account-panel-heading">
+                  <div class="account-panel-icon"><i data-lucide="user-round-cog" size="18"></i></div>
                   <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">${t.name}</label>
-                    <input name="name" autocomplete="name" class="w-full bg-zinc-50 dark:bg-[#1C1C1C] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded-xl p-3 text-sm focus:border-secondary outline-none transition-all" value="${state.currentUser?.name || ''}">
+                    <h2 class="account-panel-title">${t.accountSettings}</h2>
+                    <p class="account-panel-desc">${t.profileDesc}</p>
                   </div>
+                </div>
+
+                <form onsubmit="actions.updateAccount(event)">
+                  <p class="account-section-label">${profileSection}</p>
+                  <div class="account-fields">
+                    <div class="account-field-grid">
+                      <div class="account-field">
+                        <label for="account-name">${t.name}</label>
+                        <input id="account-name" name="name" autocomplete="name" value="${escapeHtml(user.name || '')}">
+                      </div>
+                      <div class="account-field">
+                        <label for="account-nickname">${t.nickname}</label>
+                        <input id="account-nickname" name="nickname" autocomplete="nickname" value="${escapeHtml(user.nickname || '')}">
+                      </div>
+                    </div>
+                    <div class="account-field">
+                      <label for="account-email">${t.email}</label>
+                      <input id="account-email" name="email" type="email" autocomplete="email" value="${escapeHtml(email)}">
+                    </div>
+
+                    <div class="account-field">
+                      <div class="account-mistral-head">
+                        <label for="mistral-key-input">${t.mistralApiKey}</label>
+                        <a class="account-mistral-link" href="https://console.mistral.ai/api-keys/" target="_blank" rel="noopener noreferrer">${getKeyLabel}</a>
+                      </div>
+                      <div class="account-key-row">
+                        <div class="account-password-control">
+                          <input name="mistralApiKey" id="mistral-key-input" type="password" autocomplete="off" spellcheck="false" value="${escapeHtml(localStorage.getItem('kwizy-mistral-key') || '')}" placeholder="${isFr ? 'Collez votre clé API Mistral' : 'Paste your Mistral API key'}">
+                          <button type="button" class="account-eye" onclick="actions.togglePassword('mistral-key-input')" aria-label="${isFr ? 'Afficher ou masquer la clé' : 'Show or hide the key'}"><i data-lucide="eye" size="16"></i></button>
+                        </div>
+                        <button type="button" id="btn-test-mistral" onclick="actions.testMistralKey()" class="account-test-button">
+                          <i class="fas fa-plug-circle-check"></i>${keyTestLabel}
+                        </button>
+                      </div>
+                      <div id="mistral-test-status" class="mt-2 text-xs min-h-[18px]" aria-live="polite"></div>
+                      <p class="account-help">${t.mistralApiKeyHint}</p>
+                    </div>
+                  </div>
+
+                  <div class="account-divider"></div>
+                  <p class="account-section-label">${passwordSection}</p>
+                  <div class="account-fields">
+                    <div class="account-field">
+                      <label for="pwd1">${t.oldPassword}</label>
+                      <div class="account-password-control">
+                        <input name="oldPassword" id="pwd1" type="password" autocomplete="current-password" placeholder="••••••••">
+                        <button type="button" class="account-eye" onclick="actions.togglePassword('pwd1')" aria-label="${isFr ? 'Afficher ou masquer le mot de passe' : 'Show or hide password'}"><i data-lucide="eye" size="16"></i></button>
+                      </div>
+                    </div>
+                    <div class="account-field-grid">
+                      <div class="account-field">
+                        <label for="pwd2">${t.newPassword}</label>
+                        <div class="account-password-control">
+                          <input name="newPassword" id="pwd2" type="password" autocomplete="new-password" placeholder="••••••••">
+                          <button type="button" class="account-eye" onclick="actions.togglePassword('pwd2')" aria-label="${isFr ? 'Afficher ou masquer le mot de passe' : 'Show or hide password'}"><i data-lucide="eye" size="16"></i></button>
+                        </div>
+                      </div>
+                      <div class="account-field">
+                        <label for="pwd3">${t.confirmPassword}</label>
+                        <div class="account-password-control">
+                          <input name="confirmPassword" id="pwd3" type="password" autocomplete="new-password" placeholder="••••••••">
+                          <button type="button" class="account-eye" onclick="actions.togglePassword('pwd3')" aria-label="${isFr ? 'Afficher ou masquer le mot de passe' : 'Show or hide password'}"><i data-lucide="eye" size="16"></i></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="account-form-footer">
+                    <p class="account-help">${saveHint}</p>
+                    <button type="submit" class="account-save-button"><i data-lucide="save" size="15"></i>${t.saveChanges}</button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="account-panel account-danger-panel">
+                <div class="account-panel-heading">
+                  <div class="account-panel-icon"><i data-lucide="shield-alert" size="18"></i></div>
                   <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">${t.nickname}</label>
-                    <input name="nickname" autocomplete="username" class="w-full bg-zinc-50 dark:bg-[#1C1C1C] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded-xl p-3 text-sm focus:border-secondary outline-none transition-all" value="${state.currentUser?.nickname || ''}">
+                    <h2 class="account-panel-title">${t.dangerZone}</h2>
+                    <p class="account-panel-desc">${t.deleteIrreversible}</p>
                   </div>
                 </div>
-                <div class="mt-3">
-                  <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">${t.email}</label>
-                  <input name="email" type="email" autocomplete="email" class="w-full bg-zinc-50 dark:bg-[#1C1C1C] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded-xl p-3 text-sm focus:border-secondary outline-none transition-all" value="${state.currentUser?.email || ''}">
-                </div>
-                <div class="mt-3">
-                  <div class="flex items-center justify-between mb-2">
-                    <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 flex items-center gap-1.5">
-                      <i data-lucide="sparkles" size="12" class="text-secondary"></i> ${t.mistralApiKey || 'Clé API Mistral AI'}
-                    </label>
-                    <a href="https://console.mistral.ai/api-keys/" target="_blank" rel="noopener" class="text-[10px] text-secondary hover:underline font-bold">Obtenir une clé ↗</a>
-                  </div>
-                  <div class="relative flex items-center gap-2">
-                    <div class="relative flex-1">
-                      <input name="mistralApiKey" id="mistral-key-input" type="password" autocomplete="off" class="w-full bg-zinc-50 dark:bg-[#1C1C1C] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded-xl p-3 pr-10 text-sm focus:border-secondary outline-none transition-all font-mono" placeholder="Ex: your_mistral_api_key_here..." value="${localStorage.getItem('kwizy-mistral-key') || ''}">
-                      <button type="button" onclick="actions.togglePassword('mistral-key-input')" class="absolute right-3 top-[10px] p-2 text-zinc-400 hover:text-black dark:hover:text-white"><i data-lucide="eye" size="16"></i></button>
-                    </div>
-                    <button type="button" id="btn-test-mistral" onclick="actions.testMistralKey()" class="px-3.5 py-3 rounded-xl bg-secondary/10 hover:bg-secondary/20 text-secondary border border-secondary/30 text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
-                      <i class="fas fa-plug-circle-check"></i> Tester la clé
-                    </button>
-                  </div>
-                  <div id="mistral-test-status" class="mt-2 text-xs min-h-[18px]"></div>
-                  <p class="text-[10px] text-zinc-400 mt-0.5">${t.mistralApiKeyHint || 'Stockée localement dans votre navigateur pour vos requêtes IA.'}</p>
-                </div>
-                <div class="pt-5 border-t border-zinc-100 dark:border-white/5 space-y-4">
-                  <div class="relative">
-                    <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">${t.oldPassword}</label>
-                    <input name="oldPassword" id="pwd1" type="password" autocomplete="current-password" class="w-full bg-zinc-50 dark:bg-[#1C1C1C] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded-xl p-3 text-sm focus:border-secondary outline-none transition-all" placeholder="••••••••">
-                    <button type="button" onclick="actions.togglePassword('pwd1')" class="absolute right-3 top-[26px] p-2 text-zinc-400 hover:text-black dark:hover:text-white"><i data-lucide="eye" size="16"></i></button>
-                  </div>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                    <div class="relative">
-                      <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">${t.newPassword}</label>
-                      <input name="newPassword" id="pwd2" type="password" autocomplete="new-password" class="w-full bg-zinc-50 dark:bg-[#1C1C1C] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded-xl p-3 text-sm focus:border-secondary outline-none transition-all" placeholder="••••••••">
-                      <button type="button" onclick="actions.togglePassword('pwd2')" class="absolute right-3 top-[26px] p-2 text-zinc-400 hover:text-black dark:hover:text-white"><i data-lucide="eye" size="16"></i></button>
-                    </div>
-                    <div class="relative">
-                      <label class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">${t.confirmPassword}</label>
-                      <input name="confirmPassword" id="pwd3" type="password" autocomplete="new-password" class="w-full bg-zinc-50 dark:bg-[#1C1C1C] border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded-xl p-3 text-sm focus:border-secondary outline-none transition-all" placeholder="••••••••">
-                      <button type="button" onclick="actions.togglePassword('pwd3')" class="absolute right-3 top-[26px] p-2 text-zinc-400 hover:text-black dark:hover:text-white"><i data-lucide="eye" size="16"></i></button>
+                <form onsubmit="event.preventDefault();actions.deleteAccount()" class="account-danger-box">
+                  <div class="account-field">
+                    <label for="delete-password">${t.oldPassword}</label>
+                    <div class="account-password-control">
+                      <input type="password" id="delete-password" autocomplete="current-password" placeholder="••••••••">
+                      <button type="button" class="account-eye" onclick="actions.togglePassword('delete-password')" aria-label="${isFr ? 'Afficher ou masquer le mot de passe' : 'Show or hide password'}"><i data-lucide="eye" size="16"></i></button>
                     </div>
                   </div>
-                </div>
-                <div class="pt-5 border-t border-zinc-100 dark:border-white/5">
-                  <button type="submit" class="w-full bg-secondary text-white font-bold py-3 rounded-xl uppercase text-[11px] tracking-widest active:scale-95 transition-all shadow-md">${t.saveChanges}</button>
-                </div>
-              </form>
+                  <button type="submit" class="account-delete-button mt-3"><i data-lucide="trash-2" size="14"></i>${t.deleteAccountConfirm}</button>
+                </form>
+              </section>
             </div>
 
-            <!-- ZONE DE DANGER -->
-            <div class="bg-white dark:bg-[#131313] border border-red-100 dark:border-red-900/30 rounded-2xl p-5 shadow-sm shrink-0">
-              <p class="text-[9px] font-black uppercase tracking-widest text-red-400 mb-2">${t.dangerZone}</p>
-              <p class="text-sm text-red-500/70 dark:text-red-400/70 mb-4">${t.deleteIrreversible}</p>
-              <form onsubmit="event.preventDefault();actions.deleteAccount()" class="flex flex-col md:flex-row items-stretch md:items-end gap-4 bg-red-50 dark:bg-red-900/10 p-5 rounded-xl border border-red-100 dark:border-red-900/20">
-                <div class="flex-1">
-                  <label class="block text-[10px] font-bold uppercase tracking-widest text-red-800 dark:text-red-400 mb-2">${t.oldPassword}</label>
-                  <div class="relative">
-                    <input type="password" id="delete-password" autocomplete="current-password" class="w-full bg-white dark:bg-[#111] border border-red-200 dark:border-red-900/30 text-zinc-900 dark:text-white rounded-xl p-3 text-sm outline-none focus:border-red-500" placeholder="••••••••">
-                    <button type="button" onclick="actions.togglePassword('delete-password')" class="absolute right-3 top-1 p-2 text-zinc-400 hover:text-red-600"><i data-lucide="eye" size="16"></i></button>
+            <aside class="account-aside">
+              <section class="account-panel">
+                <div class="account-panel-heading">
+                  <div class="account-panel-icon"><i data-lucide="sliders-horizontal" size="18"></i></div>
+                  <div>
+                    <h2 class="account-panel-title">${t.themeLang}</h2>
+                    <p class="account-panel-desc">${t.themeLangDesc}</p>
                   </div>
                 </div>
-                <button type="submit" class="w-full md:w-auto bg-red-600 text-white font-bold px-6 py-3 rounded-xl uppercase text-[11px] tracking-widest active:scale-95 transition-all shadow-md hover:bg-red-700">${t.deleteAccountConfirm}</button>
-              </form>
-            </div>
+                <div class="account-pref-row">
+                  <div class="account-pref-copy">
+                    <i data-lucide="languages" size="16"></i>
+                    <div><p class="account-pref-name">${languageLabel}</p><p class="account-pref-hint">${languageHint}</p></div>
+                  </div>
+                  <div class="account-language-toggle" role="group" aria-label="${languageLabel}">
+                    <button type="button" onclick="if(state.lang !== 'fr') actions.toggleLang()" aria-pressed="${isFr}">FR</button>
+                    <button type="button" onclick="if(state.lang !== 'en') actions.toggleLang()" aria-pressed="${!isFr}">EN</button>
+                  </div>
+                </div>
+                <div class="account-pref-row">
+                  <div class="account-pref-copy">
+                    <i data-lucide="${state.theme === 'dark' ? 'moon' : 'sun'}" size="16"></i>
+                    <div><p class="account-pref-name">${t.darkMode}</p><p class="account-pref-hint">${themeHint}</p></div>
+                  </div>
+                  <button type="button" class="account-switch" role="switch" aria-checked="${state.theme === 'dark'}" aria-label="${t.darkMode}" onclick="actions.toggleTheme()"></button>
+                </div>
+                <button type="button" onclick="actions.logout()" class="account-logout-top w-full mt-5"><i data-lucide="log-out" size="15"></i>${t.logout}</button>
+              </section>
 
+              <section class="account-panel">
+                <div class="account-panel-heading">
+                  <div class="account-panel-icon"><i data-lucide="lock-keyhole" size="18"></i></div>
+                  <div>
+                    <h2 class="account-panel-title">${securityTitle}</h2>
+                    <p class="account-panel-desc">${isFr ? 'Gardez vos accès à jour.' : 'Keep your sign-in details up to date.'}</p>
+                  </div>
+                </div>
+                <div class="account-trust-card">
+                  <i data-lucide="shield-check" size="17"></i>
+                  <p>${securityHint}</p>
+                </div>
+                <p class="account-help mt-3">${escapeHtml(email)}</p>
+              </section>
+            </aside>
           </div>
         </div>
       `;
