@@ -41,6 +41,12 @@
   transition-timing-function: var(--kwizy-motion-ease);
 }
 
+:where([role="button"]) {
+  transition-property: transform, box-shadow, color, background-color, border-color, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: var(--kwizy-motion-ease);
+}
+
 :where(
   .quiz-card,
   .student-card,
@@ -54,69 +60,41 @@
   transition-timing-function: var(--kwizy-motion-ease);
 }
 
-:where(.account-panel) {
+.quiz-card {
+  transition-property: transform, box-shadow, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: var(--kwizy-motion-ease);
+}
+
+.account-panel {
   transition-property: box-shadow, border-color;
   transition-duration: 220ms;
   transition-timing-function: var(--kwizy-motion-ease);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :where(
-    .portal-btn:hover:not(:disabled),
-    .btn-primary:hover:not(:disabled),
-    .btn-ghost:hover:not(:disabled),
-    .submit-btn:hover:not(:disabled),
-    .retry-btn:hover:not(:disabled),
-    .btn-back:hover:not(:disabled),
-    .back-btn:hover:not(:disabled),
-    .theme-toggle-btn:hover:not(:disabled),
-    .end-session-btn:hover:not(:disabled),
-    .unlock-btn:hover:not(:disabled),
-    .launch-btn:hover:not(:disabled),
-    .action-btn:hover:not(:disabled),
-    .rpt-btn:hover:not(:disabled),
-    .rpt-btn-primary:hover:not(:disabled),
-    .rpt-btn-danger:hover:not(:disabled),
-    .btn-new-quiz:hover:not(:disabled),
-    .new-quiz-btn-main:hover:not(:disabled),
-    .new-quiz-sidebar-btn:hover:not(:disabled),
-    .account-test-button:hover:not(:disabled),
-    .account-save-button:hover:not(:disabled),
-    .account-delete-button:hover:not(:disabled),
-    .account-logout-top:hover:not(:disabled),
-    .account-eye:hover:not(:disabled),
-    .account-avatar-edit:hover:not(:disabled),
-    .kwz-btn-send:hover:not(:disabled),
-    .kwz-btn-mic:hover:not(:disabled),
-    .flashcard-close:hover:not(:disabled),
-    .nav-mobile-toggle:hover:not(:disabled),
-    .lang-toggle:hover:not(:disabled),
-    .download-btn:hover:not(:disabled),
-    .github-btn:hover:not(:disabled)
-  ) {
+  /* Give ordinary controls an unmistakable but restrained response.
+     Quiz answers and controls with an intentional directional animation are excluded. */
+  button:not(:disabled):not(.option-btn):not(.tf-btn):not(.back-btn):not(.btn-primary):not(.submit-btn):not(.portal-btn):not(.action-btn):not(.launch-btn):not(.unlock-btn):not(.account-save-button):not(.new-quiz-btn-main):not(.account-eye):not(.account-avatar-edit):not(.flashcard-close) {
+    transition-property: transform, box-shadow, color, background-color, border-color, opacity;
+    transition-duration: 180ms;
+    transition-timing-function: var(--kwizy-motion-ease);
+  }
+
+  button:not(:disabled):not(.option-btn):not(.tf-btn):not(.back-btn):not(.btn-primary):not(.submit-btn):not(.portal-btn):not(.action-btn):not(.launch-btn):not(.unlock-btn):not(.account-save-button):not(.new-quiz-btn-main):not(.account-eye):not(.account-avatar-edit):not(.flashcard-close):hover,
+  [role="button"]:hover:not(.option-btn):not(.tf-btn):not(.back-btn),
+  a.btn-ghost:hover,
+  a.retry-btn:hover,
+  a.btn-back:hover,
+  a.rpt-btn:hover {
     transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
   }
 
-  :where(
-    .quiz-card:hover,
-    .student-card:hover,
-    .results-card:hover,
-    .home-stat-card:hover,
-    .feature-card:hover,
-    .team-card:hover
-  ) {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
-  }
-
-  .account-panel:hover {
-    border-color: rgba(0, 112, 255, 0.2);
-    box-shadow: 0 9px 24px rgba(24, 24, 27, 0.07);
-  }
-
-  .dark .account-panel:hover {
-    border-color: rgba(96, 165, 250, 0.28);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  button:not(:disabled):not(.option-btn):not(.tf-btn):not(.back-btn):not(.btn-primary):not(.submit-btn):not(.portal-btn):not(.action-btn):not(.launch-btn):not(.unlock-btn):not(.account-save-button):not(.new-quiz-btn-main):not(.account-eye):not(.account-avatar-edit):not(.flashcard-close):active,
+  [role="button"]:active:not(.option-btn):not(.tf-btn):not(.back-btn) {
+    transform: translateY(0) scale(0.985);
+    box-shadow: none;
   }
 
   .theme-toggle-btn:hover,
@@ -135,40 +113,28 @@
     transform: scale(1.05);
   }
 
-  :where(
-    .portal-btn:active:not(:disabled),
-    .btn-primary:active:not(:disabled),
-    .btn-ghost:active:not(:disabled),
-    .submit-btn:active:not(:disabled),
-    .retry-btn:active:not(:disabled),
-    .btn-back:active:not(:disabled),
-    .back-btn:active:not(:disabled),
-    .theme-toggle-btn:active:not(:disabled),
-    .end-session-btn:active:not(:disabled),
-    .unlock-btn:active:not(:disabled),
-    .launch-btn:active:not(:disabled),
-    .action-btn:active:not(:disabled),
-    .rpt-btn:active:not(:disabled),
-    .rpt-btn-primary:active:not(:disabled),
-    .rpt-btn-danger:active:not(:disabled),
-    .btn-new-quiz:active:not(:disabled),
-    .new-quiz-btn-main:active:not(:disabled),
-    .new-quiz-sidebar-btn:active:not(:disabled),
-    .account-test-button:active:not(:disabled),
-    .account-save-button:active:not(:disabled),
-    .account-delete-button:active:not(:disabled),
-    .account-logout-top:active:not(:disabled),
-    .account-eye:active:not(:disabled),
-    .account-avatar-edit:active:not(:disabled),
-    .kwz-btn-send:active:not(:disabled),
-    .kwz-btn-mic:active:not(:disabled),
-    .flashcard-close:active:not(:disabled),
-    .nav-mobile-toggle:active:not(:disabled),
-    .lang-toggle:active:not(:disabled),
-    .download-btn:active:not(:disabled),
-    .github-btn:active:not(:disabled)
-  ) {
-    transform: translateY(0) scale(0.985);
+  .quiz-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+  }
+
+  .dark .quiz-card:hover {
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+  }
+
+  .account-panel:hover {
+    border-color: rgba(0, 112, 255, 0.2);
+    box-shadow: 0 9px 24px rgba(24, 24, 27, 0.07);
+  }
+
+  .dark .account-panel:hover {
+    border-color: rgba(96, 165, 250, 0.28);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  }
+
+  .mob-nav-btn:hover:not(.mob-nav-active),
+  .stat-badge:hover {
+    transform: translateY(-1px);
   }
 }
 
