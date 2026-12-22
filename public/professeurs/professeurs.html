@@ -1257,6 +1257,339 @@
       }
     }
 
+    /* ---- Redesigned Teacher Home ---- */
+    .home-corner-left,
+    .home-corner-right {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .home-corner-left { left: 16px; }
+    .home-corner-right { right: 16px; }
+
+    @media (min-width: 768px) {
+      .home-corner-left,
+      .home-corner-right {
+        display: none;
+      }
+    }
+
+    .home-fab-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 0.5px solid rgba(60, 60, 67, 0.12);
+      background: rgba(255, 255, 255, 0.85);
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      transform: translateZ(0);
+    }
+
+    .dark .home-fab-btn {
+      background: rgba(28, 28, 30, 0.86);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #F5F5F7;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .home-fab-primary {
+      background: #007AFF;
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.28);
+    }
+
+    .dark .home-fab-primary {
+      background: #0A84FF;
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .home-fab-lang {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .home-inner-wrapper {
+      padding: 4.25rem 1rem 1.5rem;
+      gap: 0.25rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (min-width: 768px) {
+      .home-inner-wrapper {
+        padding: 3rem 1.5rem 2rem;
+      }
+    }
+
+    .home-header {
+      margin-bottom: 1.25rem;
+      padding: 0 0.2rem;
+    }
+
+    .home-title {
+      font-size: clamp(1.65rem, 6vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      display: inline-block;
+      padding-right: 0.35rem;
+    }
+
+    .home-search-bar {
+      background: #FFFFFF;
+      border: 0.5px solid rgba(60, 60, 67, 0.1);
+      border-radius: 9999px;
+      padding: 0.72rem 1.1rem;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .dark .home-search-bar {
+      background: #1C1C1E;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .home-quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .home-quick-stat {
+      background: #FFFFFF;
+      border: 0.5px solid rgba(60, 60, 67, 0.1);
+      border-radius: 20px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .dark .home-quick-stat {
+      background: #1C1C1E;
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .home-quick-stat-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #111111;
+      line-height: 1.1;
+    }
+
+    .dark .home-quick-stat-num {
+      color: #F5F5F7;
+    }
+
+    .home-quick-stat-num.is-accent {
+      color: #007AFF;
+    }
+
+    .dark .home-quick-stat-num.is-accent {
+      color: #0A84FF;
+    }
+
+    .home-quick-stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #6E6E73;
+    }
+
+    .dark .home-quick-stat-label {
+      color: #98989D;
+    }
+
+    .home-actions-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 18px;
+      padding-bottom: 2px;
+    }
+
+    .home-actions-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .home-action-chip {
+      flex: 1 0 auto;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 0.5px solid rgba(60, 60, 67, 0.1);
+      background: #FFFFFF;
+      color: #111111;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .dark .home-action-chip {
+      background: #1C1C1E;
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #F5F5F7;
+    }
+
+    .home-action-chip.is-primary {
+      background: #007AFF;
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .dark .home-action-chip.is-primary {
+      background: #0A84FF;
+      color: #FFFFFF;
+    }
+
+    .home-recent-section {
+      width: 100%;
+    }
+
+    .home-recent-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6E6E73;
+    }
+
+    .dark .home-recent-header {
+      color: #98989D;
+    }
+
+    .home-recent-all {
+      border: none;
+      background: transparent;
+      color: #007AFF;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 9999px;
+    }
+
+    .dark .home-recent-all {
+      color: #0A84FF;
+    }
+
+    .home-recent-list {
+      background: #FFFFFF;
+      border: 0.5px solid rgba(60, 60, 67, 0.1);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .dark .home-recent-list {
+      background: #1C1C1E;
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .home-recent-row {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      border-bottom: 0.5px solid rgba(60, 60, 67, 0.08);
+      background: transparent;
+      color: #111111;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .dark .home-recent-row {
+      color: #F5F5F7;
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .home-recent-row:last-child {
+      border-bottom: none;
+    }
+
+    .home-recent-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(120, 120, 128, 0.35);
+      flex-shrink: 0;
+    }
+
+    .home-recent-dot.is-live {
+      background: #34C759;
+    }
+
+    .home-recent-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-recent-meta {
+      font-size: 12px;
+      font-weight: 500;
+      color: #6E6E73;
+      flex-shrink: 0;
+    }
+
+    .dark .home-recent-meta {
+      color: #98989D;
+    }
+
+    .home-recent-chevron {
+      font-size: 11px;
+      color: rgba(120, 120, 128, 0.6);
+      flex-shrink: 0;
+    }
+
+    .home-recent-empty {
+      width: 100%;
+      min-height: 60px;
+      border: none;
+      background: transparent;
+      color: #007AFF;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
     @media (min-width: 768px) and (max-width: 1279px) {
       #mob-nav-bar {
         max-width: 520px;
@@ -6381,57 +6714,127 @@
     }
 
     function renderHome(t) {
-      const lastQuiz = state.quizzes ? state.quizzes.find(q => q.status !== 'Trash') : null;
+      const isFr = state.lang === 'fr';
+      const activeQuizzes = (state.quizzes || []).filter(q => q.status !== 'Trash');
+      const publishedCount = activeQuizzes.filter(q => q.status === 'Published' || q.status === 'Live').length;
+      const reportCount = (state.reports || []).length;
+      const recentQuizzes = activeQuizzes.slice(0, 3);
 
-      // Suggestion pills
-      const pills = [];
-      if (lastQuiz) {
-        const safeTitle = (lastQuiz.title || t.untitled).length > 20
-          ? (lastQuiz.title || t.untitled).substring(0, 20) + '…'
-          : (lastQuiz.title || t.untitled);
-        pills.push(`<button onclick="state.activeQuizId='${lastQuiz.id}'; state.activeTab='Editor'; render();" class="suggestion-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer" > <i class="fas fa-pencil-alt text-[10px]"></i> ${safeTitle}</button> `);
-      }
-
-      pills.push(`<button onclick="actions.handleNewQuiz();" class="suggestion-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer" > <i class="fas fa-plus text-[10px]"></i> ${t.newQuiz}</button> `);
-      pills.push(`<button onclick="state.activeTab='AI Generator'; render();" class="suggestion-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer" > <i class="fas fa-wand-magic-sparkles text-[10px]"></i> ${t.ai}</button> `);
-      pills.push(`<button onclick="state.activeTab='Student Reports'; render();" class="suggestion-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer" > <i class="fas fa-chart-bar text-[10px]"></i> ${t.reports}</button> `);
+      const recentRows = recentQuizzes.length
+        ? recentQuizzes.map(q => {
+            const title = (q.title || t.untitled).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const qCount = Array.isArray(q.questions) ? q.questions.length : 0;
+            const isPub = q.status === 'Published' || q.status === 'Live';
+            return `
+              <button type="button"
+                onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeQuizId='${q.id}';state.activeTab='Editor';render();"
+                class="home-recent-row">
+                <span class="home-recent-dot ${isPub ? 'is-live' : ''}"></span>
+                <span class="home-recent-title">${title}</span>
+                <span class="home-recent-meta">${qCount} Q</span>
+                <i class="fas fa-chevron-right home-recent-chevron"></i>
+              </button>
+            `;
+          }).join('')
+        : `<button type="button" onclick="actions.handleNewQuiz();" class="home-recent-empty">
+             <i class="fas fa-plus"></i> ${isFr ? 'Créer un quiz' : 'Create a quiz'}
+           </button>`;
 
       return `
-        <div class="home-container fade-in flex-1 flex flex-col justify-center" style="position: relative; z-index: 1; min-height: 100%;" >
-          <div class="max-w-5xl mx-auto w-full flex flex-col items-center justify-center home-inner-wrapper" style="position: relative; z-index: 10; padding: 2rem 0;">
-
-          <!-- Dynamic Title -->
-          <div class="text-center mb-8 w-full px-4">
-            <h1 id="home-typing-text" class="text-3xl sm:text-4xl md:text-5xl font-black font-display text-zinc-900 dark:text-white leading-tight inline-block pr-2" style="min-height: 1.2em; border-right: 4px solid #0070ff;"></h1>
-            <p class="text-sm sm:text-base md:text-lg text-zinc-500 dark:text-zinc-400 font-medium mt-3 opacity-0 translate-y-4" id="home-greeting-sub">${getGreetingPhrase()}</p>
+        <div class="home-container fade-in flex-1 flex flex-col" style="position: relative; z-index: 1; min-height: 100%;">
+          <!-- Floating corner buttons (mobile-first utility controls) -->
+          <div class="home-corner-left">
+            <button type="button"
+              onclick="if(navigator.vibrate)navigator.vibrate(8);actions.handleNewQuiz();"
+              aria-label="${isFr ? 'Nouveau quiz' : 'New quiz'}"
+              class="home-fab-btn home-fab-primary">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="home-corner-right">
+            <button type="button"
+              onclick="if(navigator.vibrate)navigator.vibrate(6);actions.toggleLang();"
+              aria-label="${isFr ? 'Langue' : 'Language'}"
+              class="home-fab-btn home-fab-lang">
+              ${isFr ? 'FR' : 'EN'}
+            </button>
+            <button type="button"
+              onclick="if(navigator.vibrate)navigator.vibrate(6);actions.toggleTheme();"
+              aria-label="${isFr ? 'Thème' : 'Theme'}"
+              class="home-fab-btn theme-toggle-btn">
+              <i class="fas ${state.theme === 'dark' ? 'fa-sun' : 'fa-moon'}"></i>
+            </button>
           </div>
 
-          <!-- Smart Search Bar -->
-          <div class="w-full px-4 mb-5" style="max-width: 800px;">
-            <div class="home-search-bar rounded-2xl flex items-center gap-3 px-6 py-4">
-              <i class="fas fa-search text-zinc-400 dark:text-zinc-500 text-base"></i>
-              <input type="text"
-                     id="home-search-input"
-                     oninput="actions.handleHomeSearch(this.value)"
-                     value="${state.homeSearch || ''}"
-                     placeholder="${state.lang === 'fr' ? 'Rechercher un quiz...' : 'Search for a quiz...'}"
-                     class="flex-1 bg-transparent border-none outline-none text-base text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 font-medium" />
-              ${state.homeSearch ? `<button onclick="state.homeSearch='';document.getElementById('home-search-input').value='';actions.handleHomeSearch('');" class="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors cursor-pointer bg-transparent border-none"><i class="fas fa-times text-xs"></i></button>` : ''}
+          <div class="home-inner-wrapper max-w-2xl mx-auto w-full flex flex-col">
+            <!-- Greeting Title -->
+            <div class="home-header">
+              <h1 id="home-typing-text" class="home-title font-display text-zinc-900 dark:text-white" style="min-height: 1.2em; border-right: 3px solid #007AFF;"></h1>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 font-medium mt-2 opacity-0 translate-y-4" id="home-greeting-sub">${getGreetingPhrase()}</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="w-full mb-4">
+              <div class="home-search-bar flex items-center gap-3">
+                <i class="fas fa-search text-zinc-400 dark:text-zinc-500 text-sm"></i>
+                <input type="text"
+                       id="home-search-input"
+                       oninput="actions.handleHomeSearch(this.value)"
+                       value="${state.homeSearch || ''}"
+                       placeholder="${isFr ? 'Rechercher…' : 'Search…'}"
+                       class="flex-1 bg-transparent border-none outline-none text-[15px] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 font-medium" />
+                ${state.homeSearch ? `<button type="button" onclick="state.homeSearch='';document.getElementById('home-search-input').value='';actions.handleHomeSearch('');" aria-label="Effacer" class="w-7 h-7 rounded-full bg-zinc-200/80 dark:bg-white/10 text-zinc-500 flex items-center justify-center border-none cursor-pointer"><i class="fas fa-times text-[10px]"></i></button>` : ''}
+              </div>
+            </div>
+
+            <!-- Search Results -->
+            <div id="home-search-results" class="w-full mb-4 scrollbar-hide" style="max-height: 260px; overflow-y: auto; display: none;"></div>
+
+            <!-- Compact Stats Strip -->
+            <div class="home-quick-stats">
+              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeTab='My Quizzes';render();" class="home-quick-stat">
+                <span class="home-quick-stat-num">${activeQuizzes.length}</span>
+                <span class="home-quick-stat-label">${isFr ? 'Quiz' : 'Quizzes'}</span>
+              </button>
+              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeTab='My Quizzes';render();" class="home-quick-stat">
+                <span class="home-quick-stat-num is-accent">${publishedCount}</span>
+                <span class="home-quick-stat-label">${isFr ? 'Publiés' : 'Live'}</span>
+              </button>
+              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeTab='Student Reports';render();" class="home-quick-stat">
+                <span class="home-quick-stat-num">${reportCount}</span>
+                <span class="home-quick-stat-label">${isFr ? 'Rapports' : 'Reports'}</span>
+              </button>
+            </div>
+
+            <!-- Quick Actions -->
+            <div id="home-suggestions-section" class="home-actions-row">
+              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(8);actions.handleNewQuiz();" class="home-action-chip is-primary">
+                <i class="fas fa-plus"></i><span>${isFr ? 'Nouveau' : 'New'}</span>
+              </button>
+              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeTab='AI Generator';render();" class="home-action-chip">
+                <i class="fas fa-wand-magic-sparkles"></i><span>${isFr ? 'IA' : 'AI'}</span>
+              </button>
+              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeTab='My Quizzes';render();" class="home-action-chip">
+                <i class="fas fa-folder-open"></i><span>${isFr ? 'Quiz' : 'Quizzes'}</span>
+              </button>
+              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeTab='Student Reports';render();" class="home-action-chip">
+                <i class="fas fa-chart-bar"></i><span>${isFr ? 'Rapports' : 'Reports'}</span>
+              </button>
+            </div>
+
+            <!-- Recent Quizzes -->
+            <div class="home-recent-section">
+              <div class="home-recent-header">
+                <span>${isFr ? 'Récents' : 'Recent'}</span>
+                ${activeQuizzes.length > 0 ? `<button type="button" onclick="state.activeTab='My Quizzes';render();" class="home-recent-all">${isFr ? 'Tout voir' : 'See all'}</button>` : ''}
+              </div>
+              <div class="home-recent-list">
+                ${recentRows}
+              </div>
             </div>
           </div>
 
-          <!-- Suggestion Pills -->
-          <div id="home-suggestions-section" class="hidden md:flex flex-wrap items-center justify-center gap-2 px-4 mb-6 transition-all duration-300" style="max-width: 800px;">
-            ${pills.join('')}
-          </div>
-
-          <!-- Search Results (hidden by default) -->
-          <div id="home-search-results" class="w-full px-4 mb-4 scrollbar-hide" style="max-width: 800px; max-height: 280px; overflow-y: auto; display: none;"></div>
-
-          </div>
-
-          <!--Neon Glow-->
-        <div class="neon-glow-container"></div>
+          <div class="neon-glow-container"></div>
         </div>
         `;
     }
