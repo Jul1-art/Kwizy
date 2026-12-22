@@ -1162,31 +1162,58 @@
         flex: 0 0 auto;
       }
 
+      /* Hide top bar completely on mobile — full-screen native iOS feel */
+      #topbar-container {
+        display: none !important;
+      }
+
+      /* Hide verbose greeting subtitle on mobile */
+      #home-greeting-sub {
+        display: none !important;
+      }
+
       .home-search-bar {
-        min-height: 52px;
+        min-height: 50px;
         border-radius: 9999px !important;
-        padding: 0.75rem 1.15rem !important;
+        padding: 0.7rem 1.1rem !important;
+      }
+
+      /* Zero-latency minimal floating bottom dock */
+      #mob-nav-bar {
+        left: 16px !important;
+        right: 16px !important;
+        bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+        height: 58px !important;
+        padding: 6px !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        transform: translateZ(0);
+        will-change: transform;
+        contain: layout style;
       }
 
       .mob-nav-btn {
-        gap: 3px;
-        padding: 5px 2px;
-        font-size: 10px;
-        letter-spacing: -0.01em;
-      }
-
-      .mob-icon-frame {
-        width: 44px;
-        height: 28px;
+        gap: 0;
+        padding: 0;
+        height: 46px;
         border-radius: 9999px;
       }
 
-      .mob-nav-btn i {
-        font-size: 15px;
+      .mob-icon-frame {
+        width: 46px;
+        height: 42px;
+        border-radius: 9999px;
+        transform: translateZ(0);
+        will-change: transform;
       }
 
+      .mob-nav-btn i {
+        font-size: 17px;
+      }
+
+      /* Keep bottom dock ultra clean: hide redundant text labels on phone */
       .mob-nav-btn span {
-        line-height: 1.15;
+        display: none !important;
       }
 
       .home-inner-wrapper .w-full.px-4 {
@@ -1195,18 +1222,28 @@
       }
 
       /* Calm neutral surface on mobile — no neon AI glow blobs */
-      .neon-glow-container {
+      .neon-glow-container,
+      .neon-glow-container::before,
+      .neon-glow-container::after {
         display: none !important;
       }
 
-      /* Rounded Apple-like cards & buttons on mobile */
-      .quiz-card {
-        border-radius: 24px !important;
-        padding: 1.15rem !important;
+      /* Zero-latency scrolling & GPU-accelerated rounded cards */
+      #main-scroll,
+      #main-scroll[style*="padding: 0"] {
+        padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        transform: translateZ(0);
       }
 
-      .quiz-card:active {
-        transform: scale(0.98);
+      .quiz-card {
+        border-radius: 22px !important;
+        padding: 1.05rem !important;
+        contain: layout style paint;
+        content-visibility: auto;
+        contain-intrinsic-size: 0 110px;
       }
 
       .new-quiz-btn-main,
@@ -1215,21 +1252,8 @@
         border-radius: 9999px !important;
       }
 
-      #main-scroll,
-      #main-scroll[style*="padding: 0"] {
-        padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
-      }
-
       .fade-in {
-        animation: kwizySheetIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
-
-      .neon-glow-container::before {
-        display: none;
-      }
-
-      .neon-glow-container::after {
-        display: none;
+        animation: kwizySheetIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
     }
 
@@ -3482,7 +3506,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
   </style>
-  <link rel="stylesheet" href="../assets/motion.css?v=5">
+  <link rel="stylesheet" href="../assets/motion.css?v=6">
 </head>
 
 <body class="bg-surface text-primary dark:bg-[#0a0a0a] dark:text-white min-h-screen overflow-auto">
@@ -6149,7 +6173,8 @@
           ${sortedItems.map(item => {
         const active = state.activeTab === item.id;
         return `
-              <button onclick="state.activeTab='${item.id}';render()"
+              <button onclick="if(navigator.vibrate)navigator.vibrate(8);state.activeTab='${item.id}';render()"
+                aria-label="${item.label}"
                 class="mob-nav-btn${active ? ' mob-nav-active' : ''}">
                 <div class="mob-icon-frame"><i class="fas ${item.icon}"></i></div>
                 <span>${item.label}</span>

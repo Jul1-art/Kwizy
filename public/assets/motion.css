@@ -1,18 +1,24 @@
-/* Shared tactile motion & iOS-inspired interaction physics for Kwizy. */
+/* Shared zero-latency mobile touch & spring motion system for Kwizy. */
 :root {
   --kwizy-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --kwizy-tap-ease: cubic-bezier(0.2, 0, 0, 1);
   --kwizy-spring-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --kwizy-pop-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
   --kwizy-radius-pill: 9999px;
 }
 
-/* Remove harsh mobile tap flash and 300ms click delay */
-:where(button, a, [role="button"], input, select, textarea, .portal-btn, .mob-nav-btn) {
+/* Zero tap delay & no browser gray flash */
+:where(button, a, [role="button"], input, select, textarea, .portal-btn, .mob-nav-btn, .quiz-card) {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
-/* Unified smooth transitions on interactive controls */
+:where(button, .mob-nav-btn, [role="button"]) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* GPU-only fast transitions on interactive controls */
 :where(
   .portal-btn,
   .btn-primary,
@@ -49,16 +55,17 @@
   .option-btn,
   .tf-btn,
   .mob-nav-btn,
+  .suggestion-pill,
   .native-scan-icon
 ) {
-  transition-property: transform, box-shadow, color, background-color, border-color, opacity;
-  transition-duration: 220ms;
+  transition-property: transform, opacity, background-color, color, border-color;
+  transition-duration: 160ms;
   transition-timing-function: var(--kwizy-motion-ease);
 }
 
 :where([role="button"]) {
-  transition-property: transform, box-shadow, color, background-color, border-color, opacity;
-  transition-duration: 220ms;
+  transition-property: transform, opacity, background-color, color, border-color;
+  transition-duration: 160ms;
   transition-timing-function: var(--kwizy-motion-ease);
 }
 
@@ -70,18 +77,12 @@
   .feature-card,
   .team-card
 ) {
-  transition-property: transform, box-shadow, border-color;
-  transition-duration: 260ms;
+  transition-property: transform, opacity;
+  transition-duration: 180ms;
   transition-timing-function: var(--kwizy-spring-ease);
 }
 
-.account-panel {
-  transition-property: box-shadow, border-color;
-  transition-duration: 240ms;
-  transition-timing-function: var(--kwizy-motion-ease);
-}
-
-/* Crisp press feedback for ALL devices including mobile touchscreens */
+/* Instant tactile press animations for mobile & desktop */
 @media (prefers-reduced-motion: no-preference) {
   :where(
     button:not(:disabled),
@@ -90,14 +91,15 @@
     a.btn-back,
     a.back-btn,
     a.rpt-btn,
+    .suggestion-pill,
     [role="button"]
   ):active {
-    transform: scale(0.96);
-    transition-duration: 90ms;
+    transform: scale(0.94) translateZ(0);
+    opacity: 0.88;
+    transition-duration: 70ms;
     transition-timing-function: var(--kwizy-tap-ease);
   }
 
-  /* Tighter, springier press for circular icon buttons */
   :where(
     .theme-toggle-btn,
     .back-btn,
@@ -109,29 +111,34 @@
     .kwz-btn-mic,
     .native-scan-icon
   ):active {
-    transform: scale(0.9);
-    transition-duration: 90ms;
+    transform: scale(0.86) translateZ(0);
+    opacity: 0.82;
+    transition-duration: 65ms;
     transition-timing-function: var(--kwizy-tap-ease);
   }
 
-  :where(.option-btn, .tf-btn, .portal-btn):active {
-    transform: scale(0.975);
-    transition-duration: 90ms;
+  :where(.option-btn, .tf-btn, .portal-btn, .quiz-card):active {
+    transform: scale(0.965) translateZ(0);
+    transition-duration: 75ms;
     transition-timing-function: var(--kwizy-tap-ease);
   }
 
   :where(.mob-nav-btn):active .mob-icon-frame {
-    transform: scale(0.9);
-    transition-duration: 90ms;
+    transform: scale(0.84) translateZ(0);
+    transition-duration: 60ms;
+    transition-timing-function: var(--kwizy-tap-ease);
   }
 
-  :where(.mob-nav-btn):active {
-    transform: scale(0.96);
-    transition-duration: 90ms;
+  :where(.mob-nav-btn.mob-nav-active) .mob-icon-frame {
+    animation: kwizyIconPop 260ms var(--kwizy-pop-ease) both;
+  }
+
+  :where(.mob-nav-btn.mob-nav-active) i {
+    animation: kwizyGlyphPop 260ms var(--kwizy-pop-ease) both;
   }
 }
 
-/* Subtle hover feedback strictly on pointer devices (prevents sticky hover on mobile) */
+/* Hover strictly on pointer devices */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   button:not(:disabled):not(.option-btn):not(.tf-btn):not(.back-btn):not(.btn-primary):not(.submit-btn):not(.portal-btn):not(.action-btn):not(.launch-btn):not(.unlock-btn):not(.account-save-button):not(.new-quiz-btn-main):not(.account-eye):not(.account-avatar-edit):not(.flashcard-close):hover,
   [role="button"]:hover:not(.option-btn):not(.tf-btn):not(.back-btn),
@@ -139,16 +146,6 @@
   a.retry-btn:hover,
   a.btn-back:hover,
   a.rpt-btn:hover {
-    transform: translateY(-1px);
-  }
-
-  .theme-toggle-btn:hover,
-  .end-session-btn:hover:not(:disabled),
-  .btn-ghost:hover:not(:disabled),
-  .retry-btn:hover:not(:disabled),
-  .account-test-button:hover:not(:disabled),
-  .account-delete-button:hover:not(:disabled),
-  .account-logout-top:hover:not(:disabled) {
     transform: translateY(-1px);
   }
 
@@ -160,38 +157,42 @@
 
   .quiz-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-  }
-
-  .dark .quiz-card:hover {
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
-  }
-
-  .account-panel:hover {
-    border-color: rgba(0, 122, 255, 0.22);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
-  }
-
-  .dark .account-panel:hover {
-    border-color: rgba(10, 132, 255, 0.3);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
-  }
-
-  .mob-nav-btn:hover:not(.mob-nav-active),
-  .stat-badge:hover {
-    transform: translateY(-1px);
   }
 }
 
-/* Smooth view/panel transitions usable across pages */
+/* GPU-composited animations */
 @keyframes kwizySheetIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.985);
+    transform: translate3d(0, 10px, 0) scale(0.985);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes kwizyIconPop {
+  0% {
+    transform: scale(0.86) translateZ(0);
+  }
+  55% {
+    transform: scale(1.08) translateZ(0);
+  }
+  100% {
+    transform: scale(1) translateZ(0);
+  }
+}
+
+@keyframes kwizyGlyphPop {
+  0% {
+    transform: scale(0.8) translateZ(0);
+  }
+  60% {
+    transform: scale(1.12) translateZ(0);
+  }
+  100% {
+    transform: scale(1) translateZ(0);
   }
 }
 
