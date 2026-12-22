@@ -6,7 +6,7 @@ const ASSETS = [
   'assets/icon-512.png',
   'AI/KwizyEngine.js',
   'assets/kwizy-loader.js',
-  'assets/motion.css?v=4',
+  'assets/motion.css?v=5',
 
   // Espace professeurs (professeurs.html exclu du cache pour toujours charger la dernière version)
   'professeurs/inscription.html',

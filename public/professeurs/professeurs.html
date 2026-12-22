@@ -745,46 +745,46 @@
       animation: swipe-from-left 0.22s cubic-bezier(0.2, 0, 0, 1) both;
     }
 
-    /* Mobile / tablet bottom nav buttons — même langage visuel que .sb-rail-btn */
+    /* Mobile / tablet bottom nav — floating iOS frosted capsule */
     .mob-nav-btn {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 3px;
       height: 100%;
-      padding: 8px 4px;
+      padding: 6px 4px;
       border: none;
-      border-radius: 10px;
+      border-radius: 9999px;
       background: transparent;
       cursor: pointer;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: rgba(0, 0, 0, 0.38);
-      transition: background 0.14s ease, color 0.14s ease;
-      font-family: 'Inter', -apple-system, sans-serif;
-      line-height: 1.2;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: none;
+      color: rgba(60, 60, 67, 0.65);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+      line-height: 1.15;
     }
 
     .mob-icon-frame {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 44px;
+      height: 30px;
+      border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(0, 0, 0, 0.05);
-      transition: background 0.14s ease;
+      background: transparent;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
       flex-shrink: 0;
     }
 
     .mob-nav-btn i {
-      font-size: 18px;
-      color: rgba(0, 0, 0, 0.38);
-      transition: color 0.14s ease;
+      font-size: 16px;
+      color: rgba(60, 60, 67, 0.65);
+      transition: color 0.2s ease;
     }
 
     .mob-nav-btn span {
@@ -795,21 +795,20 @@
       max-width: 100%;
     }
 
-    .mob-nav-btn:hover .mob-icon-frame {
-      background: rgba(0, 0, 0, 0.09);
-    }
+    @media (hover: hover) {
+      .mob-nav-btn:hover .mob-icon-frame {
+        background: rgba(120, 120, 128, 0.12);
+      }
 
-    .mob-nav-btn:hover i {
-      color: rgba(0, 0, 0, 0.7);
-    }
-
-    .mob-nav-btn:hover {
-      background: transparent;
-      color: rgba(0, 0, 0, 0.7);
+      .mob-nav-btn:hover i,
+      .mob-nav-btn:hover {
+        color: rgba(0, 0, 0, 0.85);
+      }
     }
 
     .mob-nav-btn.mob-nav-active .mob-icon-frame {
-      background: #0070FF;
+      background: #007AFF;
+      box-shadow: 0 2px 10px rgba(0, 122, 255, 0.28);
     }
 
     .mob-nav-btn.mob-nav-active i {
@@ -817,37 +816,36 @@
     }
 
     .mob-nav-btn.mob-nav-active {
-      color: rgba(0, 0, 0, 0.88);
-      font-weight: 800;
+      color: #007AFF;
+      font-weight: 600;
     }
 
     .dark .mob-nav-btn {
-      color: rgba(255, 255, 255, 0.35);
+      color: rgba(235, 235, 245, 0.55);
     }
 
     .dark .mob-icon-frame {
-      background: rgba(0, 60, 180, 0.18);
+      background: transparent;
     }
 
     .dark .mob-nav-btn i {
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(235, 235, 245, 0.6);
     }
 
-    .dark .mob-nav-btn:hover .mob-icon-frame {
-      background: rgba(0, 70, 200, 0.28);
-    }
+    @media (hover: hover) {
+      .dark .mob-nav-btn:hover .mob-icon-frame {
+        background: rgba(255, 255, 255, 0.1);
+      }
 
-    .dark .mob-nav-btn:hover i {
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    .dark .mob-nav-btn:hover {
-      background: transparent;
-      color: rgba(255, 255, 255, 0.7);
+      .dark .mob-nav-btn:hover i,
+      .dark .mob-nav-btn:hover {
+        color: rgba(255, 255, 255, 0.9);
+      }
     }
 
     .dark .mob-nav-btn.mob-nav-active .mob-icon-frame {
-      background: #005CE6;
+      background: #0A84FF;
+      box-shadow: 0 2px 12px rgba(10, 132, 255, 0.35);
     }
 
     .dark .mob-nav-btn.mob-nav-active i {
@@ -855,16 +853,25 @@
     }
 
     .dark .mob-nav-btn.mob-nav-active {
-      color: rgba(255, 255, 255, 0.95);
+      color: #0A84FF;
     }
 
-    /* Bottom nav bar dark mode */
+    /* Floating frosted capsule bottom dock */
     #mob-nav-bar {
-      background: #ffffff;
-      border-top: 1px solid rgba(0, 0, 0, 0.07);
+      left: 12px !important;
+      right: 12px !important;
+      bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+      height: 64px !important;
+      padding: 6px 8px !important;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 0.5px solid rgba(60, 60, 67, 0.12);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
       display: flex;
-      height: calc(74px + env(safe-area-inset-bottom, 0px));
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      align-items: center;
+      gap: 2px;
     }
 
     /* The compiled utility sheet does not include the xl:hidden utility.
@@ -874,8 +881,9 @@
     }
 
     .dark #mob-nav-bar {
-      background: #0a0d12;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(28, 28, 30, 0.84);
+      border: 0.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.48);
     }
 
     /* Sidebar styling for click-based 2-column layout */
@@ -1155,24 +1163,26 @@
       }
 
       .home-search-bar {
-        min-height: 60px;
+        min-height: 52px;
+        border-radius: 9999px !important;
+        padding: 0.75rem 1.15rem !important;
       }
 
       .mob-nav-btn {
         gap: 3px;
-        padding: 4px 2px;
-        font-size: 8px;
-        letter-spacing: 0.025em;
+        padding: 5px 2px;
+        font-size: 10px;
+        letter-spacing: -0.01em;
       }
 
       .mob-icon-frame {
-        width: 34px;
-        height: 34px;
-        border-radius: 11px;
+        width: 44px;
+        height: 28px;
+        border-radius: 9999px;
       }
 
       .mob-nav-btn i {
-        font-size: 16px;
+        font-size: 15px;
       }
 
       .mob-nav-btn span {
@@ -1180,62 +1190,70 @@
       }
 
       .home-inner-wrapper .w-full.px-4 {
-        padding-left: 1.25rem !important;
-        padding-right: 1.25rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
       }
 
-      /* Glow Animation overrides for mobile (at the top, blue top-left, violet top-right) */
+      /* Calm neutral surface on mobile — no neon AI glow blobs */
       .neon-glow-container {
-        top: -100px;
-        bottom: auto;
-        left: 0;
-        transform: none;
-        width: 100%;
-        height: 350px;
-        filter: blur(80px);
+        display: none !important;
+      }
+
+      /* Rounded Apple-like cards & buttons on mobile */
+      .quiz-card {
+        border-radius: 24px !important;
+        padding: 1.15rem !important;
+      }
+
+      .quiz-card:active {
+        transform: scale(0.98);
+      }
+
+      .new-quiz-btn-main,
+      .suggestion-pill,
+      .kwz-clear-btn {
+        border-radius: 9999px !important;
+      }
+
+      #main-scroll,
+      #main-scroll[style*="padding: 0"] {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      .fade-in {
+        animation: kwizySheetIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
       .neon-glow-container::before {
-        width: 300px;
-        height: 300px;
-        left: -80px;
-        top: -80px;
-        bottom: auto;
-        background: radial-gradient(circle, rgba(0, 112, 255, 0.7) 0%, rgba(0, 112, 255, 0) 70%);
-        animation: floatBlueMobile 6s infinite alternate ease-in-out;
+        display: none;
       }
 
       .neon-glow-container::after {
-        width: 300px;
-        height: 300px;
-        right: -80px;
-        top: -80px;
-        bottom: auto;
-        background: radial-gradient(circle, rgba(168, 85, 247, 0.75) 0%, rgba(168, 85, 247, 0) 70%);
-        animation: floatVioletMobile 8s infinite alternate ease-in-out;
+        display: none;
       }
     }
 
     @media (min-width: 768px) and (max-width: 1279px) {
       #mob-nav-bar {
-        height: calc(76px + env(safe-area-inset-bottom, 0px));
+        max-width: 520px;
+        margin: 0 auto;
+        height: 66px !important;
       }
 
       #main-scroll,
       #main-scroll[style*="padding: 0"] {
-        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
       }
 
       .mob-nav-btn {
-        gap: 4px;
-        padding: 5px 8px;
-        font-size: 9px;
-        letter-spacing: 0.035em;
+        gap: 3px;
+        padding: 6px 10px;
+        font-size: 11px;
       }
 
       .mob-icon-frame {
-        width: 36px;
-        height: 36px;
+        width: 48px;
+        height: 32px;
       }
     }
 
@@ -3464,7 +3482,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
   </style>
-  <link rel="stylesheet" href="../assets/motion.css?v=4">
+  <link rel="stylesheet" href="../assets/motion.css?v=5">
 </head>
 
 <body class="bg-surface text-primary dark:bg-[#0a0a0a] dark:text-white min-h-screen overflow-auto">
@@ -6104,12 +6122,13 @@
     }
 
     function renderMobileNav(t) {
+      const isFr = state.lang === 'fr';
       const items = [
-        { id: 'Home', label: t.home, icon: 'fa-house' },
-        { id: 'My Quizzes', label: t.quizzes, icon: 'fa-folder-open' },
-        { id: 'AI Generator', label: t.ai, icon: 'fa-wand-magic-sparkles' },
-        { id: 'Student Reports', label: t.reports, icon: 'fa-chart-bar' },
-        { id: 'Account', label: t.account, icon: 'fa-user' },
+        { id: 'Home', label: isFr ? 'Accueil' : 'Home', icon: 'fa-house' },
+        { id: 'My Quizzes', label: isFr ? 'Quiz' : 'Quizzes', icon: 'fa-folder-open' },
+        { id: 'AI Generator', label: isFr ? 'IA' : 'AI', icon: 'fa-wand-magic-sparkles' },
+        { id: 'Student Reports', label: isFr ? 'Rapports' : 'Reports', icon: 'fa-chart-bar' },
+        { id: 'Account', label: isFr ? 'Compte' : 'Account', icon: 'fa-user' },
       ];
 
       // Respect user sidebar order if available
@@ -6246,13 +6265,13 @@
             </div>
 
             <!-- Right -->
-            <div class="flex items-center gap-1 flex-shrink-0">
-              <button onclick="actions.toggleTheme()" class="p-2 text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white rounded-lg hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors">
-                <i class="fas ${state.theme === 'dark' ? 'fa-sun' : 'fa-moon'}" style="font-size:16px"></i>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <button onclick="actions.toggleTheme()" aria-label="Changer le thème" class="theme-toggle-btn w-9 h-9 rounded-full bg-zinc-100/90 dark:bg-white/10 text-zinc-700 dark:text-zinc-200 flex items-center justify-center border border-black/5 dark:border-white/10 cursor-pointer">
+                <i class="fas ${state.theme === 'dark' ? 'fa-sun' : 'fa-moon'}" style="font-size:14px"></i>
               </button>
-              <div onclick="state.activeTab = 'Account'; render();" class="w-9 h-9 rounded-full bg-zinc-100 dark:bg-white/5 flex items-center justify-center cursor-pointer hover:bg-zinc-200 dark:hover:bg-white/10 transition-colors overflow-hidden text-zinc-400">
-                <i class="fas fa-user" style="font-size:16px"></i>
-              </div>
+              <button onclick="state.activeTab = 'Account'; render();" aria-label="Compte" class="w-9 h-9 rounded-full bg-zinc-100/90 dark:bg-white/10 flex items-center justify-center cursor-pointer border border-black/5 dark:border-white/10 overflow-hidden text-zinc-500 dark:text-zinc-300">
+                <i class="fas fa-user" style="font-size:14px"></i>
+              </button>
             </div>
           </div>
         </header>

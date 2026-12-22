@@ -1,8 +1,18 @@
-/* Small, consistent interactions shared across Kwizy's main spaces. */
+/* Shared tactile motion & iOS-inspired interaction physics for Kwizy. */
 :root {
-  --kwizy-motion-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --kwizy-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --kwizy-tap-ease: cubic-bezier(0.2, 0, 0, 1);
+  --kwizy-spring-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --kwizy-radius-pill: 9999px;
 }
 
+/* Remove harsh mobile tap flash and 300ms click delay */
+:where(button, a, [role="button"], input, select, textarea, .portal-btn, .mob-nav-btn) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Unified smooth transitions on interactive controls */
 :where(
   .portal-btn,
   .btn-primary,
@@ -28,22 +38,27 @@
   .account-logout-top,
   .account-eye,
   .account-avatar-edit,
+  .btn-toggle-pass,
   .kwz-btn-send,
   .kwz-btn-mic,
   .flashcard-close,
   .nav-mobile-toggle,
   .lang-toggle,
   .download-btn,
-  .github-btn
+  .github-btn,
+  .option-btn,
+  .tf-btn,
+  .mob-nav-btn,
+  .native-scan-icon
 ) {
   transition-property: transform, box-shadow, color, background-color, border-color, opacity;
-  transition-duration: 180ms;
+  transition-duration: 220ms;
   transition-timing-function: var(--kwizy-motion-ease);
 }
 
 :where([role="button"]) {
   transition-property: transform, box-shadow, color, background-color, border-color, opacity;
-  transition-duration: 180ms;
+  transition-duration: 220ms;
   transition-timing-function: var(--kwizy-motion-ease);
 }
 
@@ -56,31 +71,68 @@
   .team-card
 ) {
   transition-property: transform, box-shadow, border-color;
-  transition-duration: 220ms;
-  transition-timing-function: var(--kwizy-motion-ease);
-}
-
-.quiz-card {
-  transition-property: transform, box-shadow, border-color;
-  transition-duration: 200ms;
-  transition-timing-function: var(--kwizy-motion-ease);
+  transition-duration: 260ms;
+  transition-timing-function: var(--kwizy-spring-ease);
 }
 
 .account-panel {
   transition-property: box-shadow, border-color;
-  transition-duration: 220ms;
+  transition-duration: 240ms;
   transition-timing-function: var(--kwizy-motion-ease);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  /* Give ordinary controls an unmistakable but restrained response.
-     Quiz answers and controls with an intentional directional animation are excluded. */
-  button:not(:disabled):not(.option-btn):not(.tf-btn):not(.back-btn):not(.btn-primary):not(.submit-btn):not(.portal-btn):not(.action-btn):not(.launch-btn):not(.unlock-btn):not(.account-save-button):not(.new-quiz-btn-main):not(.account-eye):not(.account-avatar-edit):not(.flashcard-close) {
-    transition-property: transform, box-shadow, color, background-color, border-color, opacity;
-    transition-duration: 180ms;
-    transition-timing-function: var(--kwizy-motion-ease);
+/* Crisp press feedback for ALL devices including mobile touchscreens */
+@media (prefers-reduced-motion: no-preference) {
+  :where(
+    button:not(:disabled),
+    a.btn-ghost,
+    a.retry-btn,
+    a.btn-back,
+    a.back-btn,
+    a.rpt-btn,
+    [role="button"]
+  ):active {
+    transform: scale(0.96);
+    transition-duration: 90ms;
+    transition-timing-function: var(--kwizy-tap-ease);
   }
 
+  /* Tighter, springier press for circular icon buttons */
+  :where(
+    .theme-toggle-btn,
+    .back-btn,
+    .account-eye,
+    .account-avatar-edit,
+    .btn-toggle-pass,
+    .flashcard-close,
+    .kwz-btn-send,
+    .kwz-btn-mic,
+    .native-scan-icon
+  ):active {
+    transform: scale(0.9);
+    transition-duration: 90ms;
+    transition-timing-function: var(--kwizy-tap-ease);
+  }
+
+  :where(.option-btn, .tf-btn, .portal-btn):active {
+    transform: scale(0.975);
+    transition-duration: 90ms;
+    transition-timing-function: var(--kwizy-tap-ease);
+  }
+
+  :where(.mob-nav-btn):active .mob-icon-frame {
+    transform: scale(0.9);
+    transition-duration: 90ms;
+  }
+
+  :where(.mob-nav-btn):active {
+    transform: scale(0.96);
+    transition-duration: 90ms;
+  }
+}
+
+/* Subtle hover feedback strictly on pointer devices (prevents sticky hover on mobile) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   button:not(:disabled):not(.option-btn):not(.tf-btn):not(.back-btn):not(.btn-primary):not(.submit-btn):not(.portal-btn):not(.action-btn):not(.launch-btn):not(.unlock-btn):not(.account-save-button):not(.new-quiz-btn-main):not(.account-eye):not(.account-avatar-edit):not(.flashcard-close):hover,
   [role="button"]:hover:not(.option-btn):not(.tf-btn):not(.back-btn),
   a.btn-ghost:hover,
@@ -88,13 +140,6 @@
   a.btn-back:hover,
   a.rpt-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
-  }
-
-  button:not(:disabled):not(.option-btn):not(.tf-btn):not(.back-btn):not(.btn-primary):not(.submit-btn):not(.portal-btn):not(.action-btn):not(.launch-btn):not(.unlock-btn):not(.account-save-button):not(.new-quiz-btn-main):not(.account-eye):not(.account-avatar-edit):not(.flashcard-close):active,
-  [role="button"]:active:not(.option-btn):not(.tf-btn):not(.back-btn) {
-    transform: translateY(0) scale(0.985);
-    box-shadow: none;
   }
 
   .theme-toggle-btn:hover,
@@ -110,31 +155,43 @@
   .account-eye:hover:not(:disabled),
   .account-avatar-edit:hover:not(:disabled),
   .flashcard-close:hover:not(:disabled) {
-    transform: scale(1.05);
+    transform: scale(1.06);
   }
 
   .quiz-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   }
 
   .dark .quiz-card:hover {
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
   }
 
   .account-panel:hover {
-    border-color: rgba(0, 112, 255, 0.2);
-    box-shadow: 0 9px 24px rgba(24, 24, 27, 0.07);
+    border-color: rgba(0, 122, 255, 0.22);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
   }
 
   .dark .account-panel:hover {
-    border-color: rgba(96, 165, 250, 0.28);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+    border-color: rgba(10, 132, 255, 0.3);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
   }
 
   .mob-nav-btn:hover:not(.mob-nav-active),
   .stat-badge:hover {
     transform: translateY(-1px);
+  }
+}
+
+/* Smooth view/panel transitions usable across pages */
+@keyframes kwizySheetIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 

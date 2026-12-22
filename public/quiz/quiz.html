@@ -257,27 +257,29 @@
     .option-btn {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      padding: .9rem 1.1rem;
-      border-radius: 14px;
-      border: 2px solid var(--border);
+      gap: 0.9rem;
+      padding: .95rem 1.15rem;
+      border-radius: 18px;
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--primary);
       cursor: pointer;
-      transition: all .2s;
+      transition: transform .16s cubic-bezier(0.22, 1, 0.36, 1), border-color .2s ease, background .2s ease, color .2s ease;
       text-align: left;
-      font-family: 'Inter', sans-serif;
-      font-size: .9rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      font-size: .94rem;
       font-weight: 500;
     }
 
     .dark .option-btn {
-      background: #0d0d0d;
+      background: #1C1C1E;
     }
 
-    .option-btn:hover {
-      border-color: var(--secondary);
-      background: rgba(0, 112, 255, .05);
+    @media (hover: hover) {
+      .option-btn:hover {
+        border-color: var(--secondary);
+        background: rgba(0, 122, 255, .05);
+      }
     }
 
     .option-btn.selected {
@@ -520,24 +522,27 @@
 
     .tf-btn {
       flex: 1;
-      padding: 1.1rem;
-      border-radius: 14px;
-      border: 2px solid var(--border);
+      min-height: 52px;
+      padding: 0.95rem 1.25rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--primary);
       cursor: pointer;
-      transition: all .2s;
-      font-family: 'Inter', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
+      transition: transform .16s cubic-bezier(0.22, 1, 0.36, 1), border-color .2s ease, background .2s ease, color .2s ease;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      font-size: .98rem;
+      font-weight: 600;
     }
 
     .dark .tf-btn {
-      background: #0d0d0d;
+      background: #1C1C1E;
     }
 
-    .tf-btn:hover {
-      border-color: var(--secondary);
+    @media (hover: hover) {
+      .tf-btn:hover {
+        border-color: var(--secondary);
+      }
     }
 
     .tf-btn.selected {
@@ -622,27 +627,29 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: .5rem;
-      padding: .9rem 1.5rem;
-      border-radius: 12px;
+      gap: .45rem;
+      min-height: 50px;
+      padding: .85rem 1.5rem;
+      border-radius: 9999px;
       border: none;
       background: var(--secondary);
       color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: .9rem;
-      font-weight: 700;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      transition: all .25s;
+      transition: transform .18s cubic-bezier(0.22, 1, 0.36, 1), background .2s ease, box-shadow .2s ease;
     }
 
-    .btn-primary:hover {
-      background: #0060dd;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(0, 112, 255, .3);
+    @media (hover: hover) {
+      .btn-primary:hover {
+        background: #0062cc;
+      }
     }
 
     .btn-primary:active {
-      transform: none;
+      transform: scale(0.965);
     }
 
     /* ---- RESULTS ---- */
@@ -984,7 +991,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="../assets/motion.css?v=3">
+  <link rel="stylesheet" href="../assets/motion.css?v=5">
 </head>
 
 <body>
@@ -1021,7 +1028,7 @@
     <div class="vol-icon"><i class="fas fa-volume-up"></i></div>
     <h2>Son requis</h2>
     <p>Mettez le volume de votre appareil au maximum pour entendre les alertes importantes pendant le quiz.</p>
-    <button class="btn-primary" id="btn-volume-ok">J'ai compris, entrer</button>
+    <button class="btn-primary" id="btn-volume-ok">Continuer</button>
   </div>
 
   <audio id="cheat-audio" preload="auto"></audio>
@@ -1948,7 +1955,7 @@
         document.querySelector('#waiting-screen p').textContent = 'Clique sur le bouton ci-dessous pour entrer en mode plein écran et commencer.';
 
         const infoDiv = document.getElementById('waiting-student-info');
-        infoDiv.innerHTML = `<button id="btn-start-now" class="btn-primary" style="margin: 1.5rem auto 0; font-size: 1.1rem; padding: 1rem 2rem;">Démarrer le quiz <i data-lucide="chevron-right" style="width:18px;height:18px;"></i></button>`;
+        infoDiv.innerHTML = `<button id="btn-start-now" class="btn-primary" style="margin: 1.5rem auto 0; font-size: 1rem; padding: 0.9rem 2rem; border-radius: 9999px;">Commencer <i data-lucide="chevron-right" style="width:18px;height:18px;"></i></button>`;
         lucide.createIcons();
 
         // Cacher le bouton IA

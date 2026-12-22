@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Kwizy — Accès Élève</title>
+  <title>Kwizy — Rejoindre</title>
   <link rel="manifest" href="../manifest.json">
   <link rel="icon" type="image/png" href="../assets/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -18,23 +18,33 @@
 
   <style>
     :root {
-      --primary: #1C1C1C;
-      --secondary: #0070FF;
-      --surface: #f8f9fa;
-      --card: #ffffff;
-      --border: rgba(0, 0, 0, 0.06);
-      --muted: #888;
+      --primary: #111111;
+      --secondary: #007AFF;
+      --secondary-pressed: #0062CC;
+      --surface: #F2F2F7;
+      --card: #FFFFFF;
+      --field-bg: #F2F2F7;
+      --control-bg: rgba(120, 120, 128, 0.12);
+      --control-hover: rgba(120, 120, 128, 0.18);
+      --border: rgba(60, 60, 67, 0.1);
+      --muted: #6E6E73;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
       --sat: env(safe-area-inset-top, 0px);
       --sab: env(safe-area-inset-bottom, 0px);
     }
 
     .dark {
-      --primary: #ffffff;
-      --secondary: #0070FF;
-      --surface: #0a0a0a;
-      --card: #111111;
-      --border: rgba(255, 255, 255, 0.08);
-      --muted: #555;
+      --primary: #F5F5F7;
+      --secondary: #0A84FF;
+      --secondary-pressed: #006CE0;
+      --surface: #000000;
+      --card: #1C1C1E;
+      --field-bg: #2C2C2E;
+      --control-bg: rgba(120, 120, 128, 0.24);
+      --control-hover: rgba(120, 120, 128, 0.34);
+      --border: rgba(255, 255, 255, 0.1);
+      --muted: #98989D;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.3);
     }
 
     *,
@@ -46,7 +56,7 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
       background: var(--surface);
       color: var(--primary);
       min-height: 100vh;
@@ -55,34 +65,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem 1rem;
-      transition: background 0.4s, color 0.4s;
-    }
-
-    .back-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--primary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.25s ease;
-      text-decoration: none;
-    }
-
-    .back-btn:hover {
-      background: rgba(0, 0, 0, 0.05);
-      border-color: var(--secondary);
-      color: var(--secondary);
-      transform: translateX(-4px);
-    }
-
-    .dark .back-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
+      padding: calc(4.75rem + var(--sat)) 1rem calc(2rem + var(--sab));
+      transition: background 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* ---- HEADER ---- */
@@ -94,26 +79,54 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: calc(1.5rem + var(--sat)) 2rem 1.5rem;
+      padding: calc(0.75rem + var(--sat)) 1rem 0.75rem;
       z-index: 1000;
-      background: rgba(248, 249, 250, 0.8);
-      backdrop-filter: blur(12px);
+      background: rgba(242, 242, 247, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     .dark .topbar {
-      background: rgba(10, 10, 10, 0.8);
+      background: rgba(0, 0, 0, 0.76);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .back-btn,
+    .theme-toggle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 0.5px solid var(--border);
+      background: var(--control-bg);
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    @media (hover: hover) {
+      .back-btn:hover,
+      .theme-toggle-btn:hover {
+        background: var(--control-hover);
+      }
     }
 
     .topbar-logo {
       grid-column: 2;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       text-decoration: none;
       color: var(--primary);
       text-align: center;
-      font-family: 'Inter', sans-serif;
     }
 
     .topbar-right {
@@ -123,332 +136,281 @@
       align-items: center;
     }
 
-    .theme-toggle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      /* Same rounded-lg as professeurs.html */
-      border: none;
-      background: transparent;
-      color: var(--primary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.25s ease;
-    }
-
-    .theme-toggle-btn:hover {
-      background: rgba(0, 0, 0, 0.05);
-    }
-
-    .dark .theme-toggle-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
     /* ---- MAIN CARD ---- */
     .main-card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 0.5px solid var(--border);
       border-radius: 28px;
-      padding: clamp(2rem, 6vw, 3.5rem) clamp(1.2rem, 5vw, 3rem);
+      padding: 2rem 1.4rem 1.6rem;
       width: 100%;
-      max-width: 480px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.07), 0 4px 20px rgba(0, 0, 0, 0.04);
-      margin-top: 5rem;
-      transition: background 0.4s, border-color 0.4s;
+      max-width: 420px;
+      box-shadow: var(--shadow-card);
+      transition: background 0.35s ease, border-color 0.35s ease;
       position: relative;
-      overflow: hidden;
-      animation: floatUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes floatUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .main-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      background: linear-gradient(90deg, var(--secondary), #00d2ff);
-    }
-
-    .dark .main-card {
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 4px 20px rgba(0, 0, 0, 0.3);
+      animation: kwizySheetIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .card-header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.75rem;
     }
 
     .card-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(0, 112, 255, 0.1), rgba(0, 112, 255, 0.2));
-      border: 1px solid rgba(0, 112, 255, 0.2);
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      background: rgba(0, 122, 255, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 1.5rem;
+      margin: 0 auto 1rem;
       color: var(--secondary);
-      box-shadow: 0 8px 24px rgba(0, 112, 255, 0.15);
-      animation: pulseIcon 2.5s infinite ease-in-out alternate;
     }
 
-    @keyframes pulseIcon {
-      from { transform: scale(1); box-shadow: 0 8px 24px rgba(0, 112, 255, 0.15); }
-      to { transform: scale(1.05); box-shadow: 0 12px 32px rgba(0, 112, 255, 0.25); }
+    .dark .card-icon {
+      background: rgba(10, 132, 255, 0.18);
     }
 
     .card-title {
-      font-size: clamp(1.4rem, 5vw, 1.8rem);
-      font-weight: 900;
+      font-size: 1.55rem;
+      font-weight: 700;
       letter-spacing: -0.03em;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.35rem;
       color: var(--primary);
     }
 
     .card-sub {
-      font-size: clamp(0.85rem, 3vw, 0.95rem);
+      font-size: 0.9rem;
       color: var(--muted);
-      line-height: 1.6;
-      max-width: 90%;
+      line-height: 1.45;
       margin: 0 auto;
     }
 
-    /* ---- CODE INPUT ---- */
+    /* ---- PANELS ---- */
     .panel {
       display: none;
     }
 
     .panel.visible {
       display: block;
+      animation: kwizySheetIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* ---- CODE INPUT ---- */
     .code-inputs {
-      display: flex;
-      gap: clamp(0.25rem, 1.5vw, 0.6rem);
-      justify-content: center;
-      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
       width: 100%;
     }
 
     .code-digit {
-      flex: 1;
-      max-width: 60px;
-      height: clamp(54px, 14vw, 70px);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface);
+      width: 100%;
+      height: 58px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      background: var(--field-bg);
       color: var(--primary);
-      font-size: clamp(1.4rem, 5vw, 2rem);
-      font-weight: 900;
+      font-size: 1.55rem;
+      font-weight: 700;
       text-align: center;
-      font-family: 'Inter', sans-serif;
+      font-family: inherit;
       outline: none;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
       text-transform: uppercase;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
       padding: 0;
-    }
-
-    .dark .code-digit {
-      background: rgba(255, 255, 255, 0.03);
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
     }
 
     .code-digit:focus {
       border-color: var(--secondary);
-      box-shadow: 0 0 0 4px rgba(0, 112, 255, 0.15), inset 0 2px 4px rgba(0,0,0,0.02);
-      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
       background: var(--card);
+      transform: translateY(-1px);
     }
 
-    .dark .code-digit:focus {
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.45rem;
+      padding-left: 0.35rem;
+    }
+
+    .text-field {
+      width: 100%;
+      height: 50px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      background: var(--field-bg);
+      color: var(--primary);
+      font-size: 1rem;
+      font-weight: 500;
+      font-family: inherit;
+      padding: 0 1rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .text-field:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
       background: var(--card);
     }
 
     /* ---- SUBMIT BUTTON ---- */
     .submit-btn {
       width: 100%;
-      padding: 1.1rem;
+      min-height: 52px;
+      padding: 0.9rem 1.25rem;
       border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--secondary), #0055ff);
-      color: #fff;
-      font-family: 'Inter', sans-serif;
+      border-radius: 9999px;
+      background: var(--secondary);
+      color: #FFFFFF;
+      font-family: inherit;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      letter-spacing: 0.02em;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.6rem;
-      box-shadow: 0 4px 12px rgba(0, 112, 255, 0.2);
+      gap: 0.45rem;
     }
 
-    .submit-btn:hover {
-      background: linear-gradient(135deg, #0060dd, #0044cc);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 112, 255, 0.35);
+    @media (hover: hover) {
+      .submit-btn:hover:not(:disabled) {
+        background: var(--secondary-pressed);
+      }
     }
 
-    .submit-btn:active {
-      transform: translateY(0);
-      box-shadow: 0 2px 8px rgba(0, 112, 255, 0.2);
+    .submit-btn:active:not(:disabled) {
+      transform: scale(0.97);
     }
 
     .submit-btn:disabled {
-      background: var(--muted);
+      background: var(--control-bg);
+      color: var(--muted);
       cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-      opacity: 0.6;
+      opacity: 0.7;
     }
 
-    /* ---- ERROR / SUCCESS ---- */
+    .link-btn {
+      display: block;
+      margin: 1rem auto 0;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* ---- FEEDBACK ---- */
     .feedback {
-      margin-top: 1.5rem;
-      padding: 0.75rem 1rem;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      margin-top: 1rem;
+      padding: 0.7rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.84rem;
+      font-weight: 500;
       text-align: center;
       display: none;
     }
 
     .feedback.error {
-      background: rgba(239, 68, 68, 0.1);
-      color: #ef4444;
-      border: 1px solid rgba(239, 68, 68, 0.2);
+      background: rgba(255, 59, 48, 0.1);
+      color: #FF3B30;
       display: block;
     }
 
     .feedback.success {
-      background: rgba(34, 197, 94, 0.1);
-      color: #22c55e;
-      border: 1px solid rgba(34, 197, 94, 0.2);
+      background: rgba(52, 199, 89, 0.12);
+      color: #28A745;
       display: block;
     }
 
-    /* ---- FOOTER ---- */
-    .page-footer {
-      position: fixed;
-      bottom: 1.5rem;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      opacity: 0.2;
-      color: var(--primary);
+    .dark .feedback.success {
+      color: #30D158;
     }
 
+    /* ---- QR HINT ---- */
     .native-scan-hint {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px dashed var(--border);
-      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
     }
 
     .native-scan-hint p {
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 0.75rem;
+      font-weight: 500;
     }
 
     .native-scan-icon {
-      font-size: 1.75rem;
+      width: 40px;
+      height: 40px;
       color: var(--secondary);
-      opacity: 0.8;
       display: inline-flex;
-      padding: 0.75rem;
-      border-radius: 14px;
-      background: rgba(0, 112, 255, 0.08);
-      transition: all 0.3s ease;
-      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: rgba(0, 122, 255, 0.1);
+      cursor: default;
+      flex-shrink: 0;
     }
 
-    .native-scan-icon:hover {
-      transform: scale(1.08);
-      background: rgba(0, 112, 255, 0.15);
-      opacity: 1;
+    .dark .native-scan-icon {
+      background: rgba(10, 132, 255, 0.18);
     }
 
     @media (max-width: 640px) {
       body {
-        justify-content: flex-start;
-        padding: calc(5rem + var(--sat)) 0.85rem calc(1.5rem + var(--sab));
-      }
-
-      .topbar {
-        grid-template-columns: 1fr auto 1fr;
-        padding: calc(0.7rem + var(--sat)) 0.85rem 0.7rem;
-        border-bottom: 1px solid var(--border);
+        justify-content: center;
+        padding: calc(4.25rem + var(--sat)) 0.9rem calc(1.5rem + var(--sab));
       }
 
       .main-card {
-        margin-top: 0;
-        padding: 1.75rem 1.1rem 1.25rem;
-        border-radius: 22px;
-      }
-
-      .card-header {
-        margin-bottom: 1.75rem;
-      }
-
-      .card-icon {
-        width: 56px;
-        height: 56px;
-        margin-bottom: 1.1rem;
+        padding: 1.75rem 1.15rem 1.4rem;
+        border-radius: 26px;
       }
 
       .code-digit {
-        min-width: 0;
-        border-radius: 11px;
+        height: 54px;
+        border-radius: 14px;
+        font-size: 1.4rem;
       }
-
-      .native-scan-hint {
-        margin-top: 1.5rem;
-        padding-top: 1.1rem;
-      }
-    }
-
-    @media (min-width: 641px) and (max-width: 1024px) {
-      .main-card {
-        max-width: 520px;
-        padding: 3rem 3.25rem;
-      }
-
-      .topbar { padding-right: 2rem; padding-left: 2rem; }
     }
 
     @media (max-width: 360px) {
-      body { padding-right: 0.65rem; padding-left: 0.65rem; }
-      .main-card { padding-right: 0.85rem; padding-left: 0.85rem; }
-      .code-inputs { gap: 0.25rem; }
-    }
+      .code-inputs {
+        gap: 0.3rem;
+      }
 
+      .code-digit {
+        height: 50px;
+        font-size: 1.25rem;
+      }
+    }
   </style>
-  <link rel="stylesheet" href="../assets/motion.css?v=3">
+  <link rel="stylesheet" href="../assets/motion.css?v=5">
 </head>
 
 <body>
 
   <kwizy-loader></kwizy-loader>
 
-  <!-- Top Bar -->
   <header class="topbar">
     <div class="topbar-left">
-      <a href="../index.html" class="back-btn" title="Retour à l'accueil">
-        <i class="fas fa-arrow-left"></i>
+      <a href="../index.html" class="back-btn" aria-label="Retour">
+        <i class="fas fa-chevron-left"></i>
       </a>
     </div>
     <a href="../index.html" class="topbar-logo">Kwizy</a>
@@ -459,14 +421,13 @@
     </div>
   </header>
 
-  <!-- Main Card -->
   <div class="main-card">
     <div class="card-header" id="main-header">
-      <div class="card-icon relative">
-        <i data-lucide="sparkles" size="26" class="text-secondary"></i>
+      <div class="card-icon">
+        <i data-lucide="hash" style="width:24px;height:24px;"></i>
       </div>
-      <h1 class="card-title">Rejoindre un Quiz</h1>
-      <p class="card-sub">Scanne le QR Code ou entre le code ci-dessous.</p>
+      <h1 class="card-title">Rejoindre</h1>
+      <p class="card-sub">Entre le code à 6 caractères.</p>
     </div>
 
     <!-- Panel: Code -->
@@ -480,57 +441,45 @@
         <input class="code-digit" id="d5" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractère 6">
       </div>
       <button class="submit-btn" id="submit-code" onclick="submitCode()">
-        <i data-lucide="check" style="width:18px;height:18px;"></i>
-        Valider le code
+        Continuer
       </button>
 
       <div class="native-scan-hint">
-        <p>Tu peux aussi utiliser ton application Appareil Photo pour scanner le QR Code du professeur.</p>
         <div class="native-scan-icon">
-          <i data-lucide="qr-code"></i>
+          <i data-lucide="qr-code" style="width:18px;height:18px;"></i>
         </div>
+        <p>Ou scanne le QR code</p>
       </div>
     </div>
 
-    <!-- Panel: Name (Hidden by default) -->
+    <!-- Panel: Name -->
     <div class="panel" id="panel-name">
-      <div style="margin-bottom:1rem;">
-        <label for="student-name"
-          style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);display:block;margin-bottom:.5rem;">Prénom
-          &amp; Nom</label>
-        <input type="text" id="student-name" class="code-digit"
-          style="width:100%;max-width:none;text-align:left;text-transform:none;font-size:1rem;height:52px;padding:0 1rem;"
-          placeholder="Ex : Marie Dupont">
+      <div style="margin-bottom:0.9rem;">
+        <label for="student-name" class="field-label">Nom</label>
+        <input type="text" id="student-name" class="text-field" placeholder="Marie Dupont" autocomplete="name">
       </div>
-      <div id="class-field-wrap" style="margin-bottom:1.5rem;">
-        <label for="student-class"
-          style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);display:block;margin-bottom:.5rem;">Classe</label>
-        <input type="text" id="student-class" class="code-digit"
-          style="width:100%;max-width:none;text-align:left;text-transform:uppercase;font-size:1rem;height:52px;padding:0 1rem;"
-          placeholder="Ex : 2A, 1C, 3B">
+      <div id="class-field-wrap" style="margin-bottom:1.35rem;">
+        <label for="student-class" class="field-label">Classe</label>
+        <input type="text" id="student-class" class="text-field" style="text-transform:uppercase;" placeholder="2A">
       </div>
       <button class="submit-btn" id="start-quiz-btn" onclick="startFinal()">
-        C'est parti ! <i data-lucide="play" style="width:18px;height:18px;"></i>
+        Commencer
       </button>
-      <p style="text-align:center;margin-top:1.5rem;font-size:0.75rem;color:var(--muted);cursor:pointer;font-weight:600;"
-        onclick="resetEntry()">← Modifier le code</p>
+      <button type="button" class="link-btn" onclick="resetEntry()">Changer le code</button>
     </div>
 
-    <!-- Feedback -->
     <div class="feedback" id="feedback"></div>
   </div>
 
   <script>
-    // ---- INITIALIZATION ----
     window.addEventListener('load', () => {
       lucide.createIcons();
       checkUrlParams();
     });
 
-    // ---- THEME ----
     const themeToggle = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
-    let currentTheme = localStorage.getItem('kwizyTheme') || 'light';
+    let currentTheme = localStorage.getItem('kwizyTheme') || localStorage.getItem('kwizy-theme') || 'light';
 
     function applyTheme(t) {
       document.documentElement.className = t;
@@ -543,7 +492,6 @@
     applyTheme(currentTheme);
     themeToggle.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
 
-    // ---- CODE INPUT LOGIC ----
     const digits = Array.from(document.querySelectorAll('#code-inputs .code-digit'));
     digits.forEach((input, i) => {
       input.addEventListener('input', (e) => {
@@ -580,16 +528,15 @@
       const code = codeOverride || getCode();
       if (code.length !== 6) return;
 
-      showFeedback('Vérification du code...', 'loading');
+      showFeedback('Vérification…', 'loading');
 
       try {
-        // Use local DB for quiz lookup
         const data = KwizyLocalDB.handleRequest
           ? await (await KwizyLocalDB.handleRequest(`../../api/v1/lookup.php?share_code=${encodeURIComponent(code)}`)).json()
-          : { status: 'not_found', message: 'Base locale non disponible.' };
+          : { status: 'not_found', message: 'Base locale indisponible.' };
 
         if (data.status === 'found') {
-          showFeedback('Code valide ! Prépare-toi...', 'success');
+          showFeedback('Code valide', 'success');
           sessionStorage.setItem('kwizyCurrentQuiz', JSON.stringify(data.quiz));
           sessionStorage.setItem('kwizyQuizCode', code);
 
@@ -598,26 +545,25 @@
             document.getElementById('panel-name').classList.add('visible');
             document.getElementById('student-name').focus();
 
-            // Update header
             document.querySelector('.card-title').textContent = data.quiz.title || 'Quiz';
-            document.querySelector('.card-sub').textContent = "Prêt à commencer ? Entre ton nom pour rejoindre la session.";
+            document.querySelector('.card-sub').textContent = 'Entre ton nom pour commencer.';
 
             clearFeedback();
-          }, 800);
+          }, 550);
         } else {
-          showFeedback(data.message || 'Code invalide ou quiz non publié.', 'error');
+          showFeedback(data.message || 'Code invalide.', 'error');
         }
       } catch (err) {
         console.error('Lookup error:', err);
-        showFeedback('Erreur lors de la recherche du quiz.', 'error');
+        showFeedback('Erreur de recherche.', 'error');
       }
     }
 
     function resetEntry() {
       document.getElementById('panel-name').classList.remove('visible');
       document.getElementById('panel-code').classList.add('visible');
-      document.querySelector('.card-title').textContent = "Rejoindre un Quiz";
-      document.querySelector('.card-sub').textContent = "Scanne le QR Code avec ton téléphone ou entre le code manuel ci-dessous.";
+      document.querySelector('.card-title').textContent = 'Rejoindre';
+      document.querySelector('.card-sub').textContent = 'Entre le code à 6 caractères.';
       digits[0].focus();
     }
 
@@ -626,11 +572,11 @@
       const cls = (document.getElementById('student-class')?.value || '').trim().toUpperCase();
 
       if (!name) {
-        showFeedback("Merci d'entrer ton prénom et nom.", 'error');
+        showFeedback('Entre ton nom.', 'error');
         return;
       }
       if (!cls) {
-        showFeedback("Merci d'entrer ta classe (ex: 2A, 1C).", 'error');
+        showFeedback('Entre ta classe.', 'error');
         return;
       }
       const studentId = 'std_' + Math.random().toString(36).substr(2, 9);
@@ -638,7 +584,7 @@
       const quizCode = sessionStorage.getItem('kwizyQuizCode');
 
       if (!quizData || !quizCode) {
-        showFeedback("Session expirée. Merci de rafraîchir la page.", 'error');
+        showFeedback('Session expirée.', 'error');
         setTimeout(() => location.reload(), 1500);
         return;
       }
@@ -647,20 +593,18 @@
       sessionStorage.setItem('kwizyStudentId', studentId);
       sessionStorage.setItem('kwizyStudentClass', cls);
 
-      showFeedback('Lancement du quiz...', 'success');
+      showFeedback('Lancement…', 'success');
 
-      // Utilisation de replace pour éviter les boucles de retour
       setTimeout(() => {
         window.location.replace('../quiz/quiz.html');
-      }, 600);
+      }, 450);
     }
 
-    // ---- FEEDBACK ----
     function showFeedback(msg, type) {
       const el = document.getElementById('feedback');
       el.textContent = msg;
       el.className = 'feedback ' + (type === 'loading' ? 'success' : type);
-      if (type === 'loading') el.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> ' + msg;
+      if (type === 'loading') el.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right:6px;"></i> ' + msg;
     }
 
     function clearFeedback() {
@@ -680,22 +624,17 @@
       }
     }
 
-    // ---- CLEANUP LEGACY SERVICE WORKERS & CACHES ----
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(registrations => {
         for (let registration of registrations) {
-          registration.unregister().then(() => {
-            console.log('Legacy Service Worker unregistered successfully.');
-          });
+          registration.unregister().catch(() => {});
         }
       });
     }
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(key => {
-          caches.delete(key).then(() => {
-            console.log('Legacy cache cleared:', key);
-          });
+          caches.delete(key).catch(() => {});
         });
       });
     }

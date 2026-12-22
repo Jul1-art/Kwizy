@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kwizy — Créer un compte</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../assets/icon-192.png">
     <link rel="manifest" href="../manifest.json">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="../assets/kwizy-local-db.js"></script>
@@ -75,18 +76,20 @@
             justify-content: flex-end;
         }
         .theme-toggle-btn {
-            width: 38px; height: 38px;
-            border-radius: 8px;
-            border: none;
-            background: transparent;
+            width: 40px; height: 40px;
+            border-radius: 9999px;
+            border: 0.5px solid var(--border);
+            background: rgba(120, 120, 128, 0.1);
             color: var(--text);
             cursor: pointer;
             display: flex; align-items: center; justify-content: center;
-            font-size: 1rem;
-            transition: all 0.25s ease;
+            font-size: 0.95rem;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
         }
-        .theme-toggle-btn:hover { background: rgba(0, 0, 0, 0.05); }
-        [data-theme="dark"] .theme-toggle-btn:hover { background: rgba(255, 255, 255, 0.1); }
+        @media (hover: hover) {
+            .theme-toggle-btn:hover { background: rgba(120, 120, 128, 0.18); }
+            [data-theme="dark"] .theme-toggle-btn:hover { background: rgba(120, 120, 128, 0.32); }
+        }
 
         /* ---- PROGRESS ---- */
         .progress-track {
@@ -303,16 +306,24 @@
         .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
         .btn-back {
-            font-size: 0.78rem;
-            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 0.5rem 1.05rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 500;
             color: var(--text-dim);
-            background: none;
+            background: rgba(120, 120, 128, 0.08);
             border: none;
             cursor: pointer;
-            transition: color 0.2s;
-            font-family: 'Inter', sans-serif;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
         }
-        .btn-back:hover { color: var(--text); }
+        @media (hover: hover) {
+            .btn-back:hover { color: var(--text); background: rgba(120, 120, 128, 0.14); }
+        }
 
         .step-nav {
             display: flex;
@@ -386,7 +397,7 @@
             .step-sub { margin-bottom: 0.85rem; }
         }
     </style>
-  <link rel="stylesheet" href="../assets/motion.css?v=3">
+  <link rel="stylesheet" href="../assets/motion.css?v=5">
 </head>
 <body>
 
@@ -398,7 +409,7 @@
         <div class="topbar-left"></div>
         <a href="../index.html" class="topbar-logo">Kwizy</a>
         <div class="topbar-right">
-            <button class="theme-toggle-btn" id="theme-toggle">
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Changer le thème">
                 <i id="theme-icon" class="fas fa-moon"></i>
             </button>
         </div>
