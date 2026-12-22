@@ -1121,17 +1121,18 @@
         padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
       }
 
-      /* Home page : plein écran sans marges */
+      /* Home page : espacement propre sans chevauchement */
       .home-inner-wrapper {
-        padding: 1.5rem 0 !important;
+        padding: 1rem 0.25rem 0.5rem !important;
         max-width: 100% !important;
         width: 100% !important;
-        transform: translateY(-clamp(1rem, 4vh, 2.5rem));
+        transform: none !important;
       }
 
       #home-typing-text {
-        font-size: clamp(1.9rem, 7vw, 3rem) !important;
-        line-height: 1.12 !important;
+        font-size: clamp(1.55rem, 6.2vw, 2.1rem) !important;
+        line-height: 1.15 !important;
+        letter-spacing: -0.03em;
         max-width: 100%;
         overflow-wrap: anywhere;
       }
@@ -1162,9 +1163,33 @@
         flex: 0 0 auto;
       }
 
-      /* Hide top bar completely on mobile — full-screen native iOS feel */
+      /* Floating frosted pill top bar across ALL teacher tabs on mobile */
       #topbar-container {
-        display: none !important;
+        display: block !important;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 4px !important;
+        flex-shrink: 0;
+        z-index: 60;
+      }
+
+      #topbar-container > header {
+        border-radius: 9999px !important;
+        background: rgba(255, 255, 255, 0.82) !important;
+        border: 0.5px solid rgba(60, 60, 67, 0.12) !important;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        margin: 0 !important;
+      }
+
+      .dark #topbar-container > header {
+        background: rgba(28, 28, 30, 0.84) !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42) !important;
+      }
+
+      #topbar-container > header > div {
+        padding: 6px 8px !important;
+        gap: 8px !important;
       }
 
       /* Hide verbose greeting subtitle on mobile */
@@ -1180,13 +1205,13 @@
 
       /* Zero-latency minimal floating bottom dock */
       #mob-nav-bar {
-        left: 16px !important;
-        right: 16px !important;
+        left: 14px !important;
+        right: 14px !important;
         bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
         height: 58px !important;
         padding: 6px !important;
-        backdrop-filter: blur(14px) !important;
-        -webkit-backdrop-filter: blur(14px) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
         transform: translateZ(0);
         will-change: transform;
         contain: layout style;
@@ -1211,7 +1236,6 @@
         font-size: 17px;
       }
 
-      /* Keep bottom dock ultra clean: hide redundant text labels on phone */
       .mob-nav-btn span {
         display: none !important;
       }
@@ -1231,7 +1255,7 @@
       /* Zero-latency scrolling & GPU-accelerated rounded cards */
       #main-scroll,
       #main-scroll[style*="padding: 0"] {
-        padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+        padding-top: 10px !important;
         padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior-y: contain;
@@ -1253,37 +1277,46 @@
       }
 
       .fade-in {
-        animation: kwizySheetIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: kwizySheetIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
     }
 
-    /* ---- Redesigned Teacher Home ---- */
-    .home-corner-left,
-    .home-corner-right {
-      position: fixed;
-      top: calc(12px + env(safe-area-inset-top, 0px));
-      z-index: 45;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    /* ---- Redesigned Teacher Home & Staggered Motion ---- */
+    @keyframes kwizyRise {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
     }
 
-    .home-corner-left { left: 16px; }
-    .home-corner-right { right: 16px; }
-
-    @media (min-width: 768px) {
-      .home-corner-left,
-      .home-corner-right {
-        display: none;
+    @keyframes kwizyPulseSoft {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
       }
+      50% {
+        transform: scale(1.06);
+        opacity: 0.88;
+      }
+    }
+
+    .home-anim {
+      opacity: 0;
+      animation: kwizyRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--d, 0ms);
+      will-change: transform, opacity;
     }
 
     .home-fab-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 9999px;
       border: 0.5px solid rgba(60, 60, 67, 0.12);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(120, 120, 128, 0.1);
       color: #111111;
       display: flex;
       align-items: center;
@@ -1291,24 +1324,20 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       transform: translateZ(0);
     }
 
     .dark .home-fab-btn {
-      background: rgba(28, 28, 30, 0.86);
-      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.1);
       color: #F5F5F7;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .home-fab-primary {
       background: #007AFF;
       color: #FFFFFF;
       border-color: transparent;
-      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.28);
+      box-shadow: 0 3px 12px rgba(0, 122, 255, 0.28);
     }
 
     .dark .home-fab-primary {
@@ -6605,30 +6634,30 @@
         <header class="bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-zinc-100 dark:border-white/5 md:border md:border-zinc-200/60 md:dark:border-white/10 md:rounded-2xl md:mx-3 md:mt-3 md:shadow-sm xl:mx-0 xl:mt-0 xl:rounded-none xl:border-none xl:bg-[#f0f1f3] xl:dark:bg-[#111116] xl:backdrop-blur-none xl:shadow-none flex-shrink-0 print:hidden z-40 transition-all duration-300">
           <div class="flex items-center w-full px-4 py-3 gap-3">
 
-            <!-- Logo -->
-            <div id="topbar-logo" class="flex items-center gap-2 flex-shrink-0 ${sidebarExpanded ? 'xl:hidden' : ''}">
+            <!-- Left: mobile circular + button / desktop logo -->
+            <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(8);actions.handleNewQuiz();" aria-label="${state.lang === 'fr' ? 'Nouveau quiz' : 'New quiz'}" class="home-fab-btn home-fab-primary md:hidden flex-shrink-0">
+              <i class="fas fa-plus"></i>
+            </button>
+            <div id="topbar-logo" class="hidden md:flex items-center gap-2 flex-shrink-0 ${sidebarExpanded ? 'xl:hidden' : ''}">
               <a href="../index.html" class="text-base font-black tracking-tight text-zinc-900 dark:text-white hover:text-secondary transition-colors">Kwizy</a>
             </div>
 
-            <!-- Center: tablet nav tabs OR editor breadcrumb -->
+            <!-- Center: mobile wordmark OR tablet nav tabs OR editor breadcrumb -->
             <div class="flex-1 flex items-center justify-center min-w-0">
               ${isEditor && quiz
           ? `<div class="flex items-center gap-1.5 md:gap-2 min-w-0">
-                    <span class="text-xs font-bold text-zinc-500 dark:text-zinc-400 truncate max-w-[100px] sm:max-w-[150px]">${quiz.title || 'Untitled'}</span>
+                    <span class="text-xs font-bold text-zinc-500 dark:text-zinc-400 truncate max-w-[110px] sm:max-w-[150px]">${quiz.title || 'Untitled'}</span>
                     <span class="text-zinc-300">/</span>
                     <span id="top-save-indicator" class="text-zinc-400 text-[9px] md:text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 md:gap-1.5"></span>
                   </div>`
-          : tabletNavHtml
+          : `<span class="md:hidden text-xs font-extrabold tracking-[0.2em] uppercase text-zinc-900 dark:text-white">Kwizy</span>${tabletNavHtml}`
         }
             </div>
 
-            <!-- Right -->
+            <!-- Right: clean circular theme toggle -->
             <div class="flex items-center gap-2 flex-shrink-0">
-              <button onclick="actions.toggleTheme()" aria-label="Changer le thème" class="theme-toggle-btn w-9 h-9 rounded-full bg-zinc-100/90 dark:bg-white/10 text-zinc-700 dark:text-zinc-200 flex items-center justify-center border border-black/5 dark:border-white/10 cursor-pointer">
-                <i class="fas ${state.theme === 'dark' ? 'fa-sun' : 'fa-moon'}" style="font-size:14px"></i>
-              </button>
-              <button onclick="state.activeTab = 'Account'; render();" aria-label="Compte" class="w-9 h-9 rounded-full bg-zinc-100/90 dark:bg-white/10 flex items-center justify-center cursor-pointer border border-black/5 dark:border-white/10 overflow-hidden text-zinc-500 dark:text-zinc-300">
-                <i class="fas fa-user" style="font-size:14px"></i>
+              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);actions.toggleTheme();" aria-label="${state.lang === 'fr' ? 'Thème' : 'Theme'}" class="home-fab-btn theme-toggle-btn">
+                <i class="fas ${state.theme === 'dark' ? 'fa-sun' : 'fa-moon'}"></i>
               </button>
             </div>
           </div>
@@ -6736,45 +6765,24 @@
               </button>
             `;
           }).join('')
-        : `<button type="button" onclick="actions.handleNewQuiz();" class="home-recent-empty">
-             <i class="fas fa-plus"></i> ${isFr ? 'Créer un quiz' : 'Create a quiz'}
+        : `<button type="button" onclick="if(navigator.vibrate)navigator.vibrate(8);actions.handleNewQuiz();" class="home-recent-empty">
+             <span class="w-9 h-9 rounded-full bg-blue-500/10 flex items-center justify-center" style="animation: kwizyPulseSoft 2.8s ease-in-out infinite;">
+               <i class="fas fa-plus"></i>
+             </span>
+             <span>${isFr ? 'Créer un quiz' : 'Create a quiz'}</span>
            </button>`;
 
       return `
-        <div class="home-container fade-in flex-1 flex flex-col" style="position: relative; z-index: 1; min-height: 100%;">
-          <!-- Floating corner buttons (mobile-first utility controls) -->
-          <div class="home-corner-left">
-            <button type="button"
-              onclick="if(navigator.vibrate)navigator.vibrate(8);actions.handleNewQuiz();"
-              aria-label="${isFr ? 'Nouveau quiz' : 'New quiz'}"
-              class="home-fab-btn home-fab-primary">
-              <i class="fas fa-plus"></i>
-            </button>
-          </div>
-          <div class="home-corner-right">
-            <button type="button"
-              onclick="if(navigator.vibrate)navigator.vibrate(6);actions.toggleLang();"
-              aria-label="${isFr ? 'Langue' : 'Language'}"
-              class="home-fab-btn home-fab-lang">
-              ${isFr ? 'FR' : 'EN'}
-            </button>
-            <button type="button"
-              onclick="if(navigator.vibrate)navigator.vibrate(6);actions.toggleTheme();"
-              aria-label="${isFr ? 'Thème' : 'Theme'}"
-              class="home-fab-btn theme-toggle-btn">
-              <i class="fas ${state.theme === 'dark' ? 'fa-sun' : 'fa-moon'}"></i>
-            </button>
-          </div>
-
+        <div class="home-container flex-1 flex flex-col" style="position: relative; z-index: 1; min-height: 100%;">
           <div class="home-inner-wrapper max-w-2xl mx-auto w-full flex flex-col">
             <!-- Greeting Title -->
-            <div class="home-header">
+            <div class="home-header home-anim text-center" style="--d: 0ms;">
               <h1 id="home-typing-text" class="home-title font-display text-zinc-900 dark:text-white" style="min-height: 1.2em; border-right: 3px solid #007AFF;"></h1>
               <p class="text-sm text-zinc-500 dark:text-zinc-400 font-medium mt-2 opacity-0 translate-y-4" id="home-greeting-sub">${getGreetingPhrase()}</p>
             </div>
 
             <!-- Search Bar -->
-            <div class="w-full mb-4">
+            <div class="w-full mb-4 home-anim" style="--d: 60ms;">
               <div class="home-search-bar flex items-center gap-3">
                 <i class="fas fa-search text-zinc-400 dark:text-zinc-500 text-sm"></i>
                 <input type="text"
@@ -6791,7 +6799,7 @@
             <div id="home-search-results" class="w-full mb-4 scrollbar-hide" style="max-height: 260px; overflow-y: auto; display: none;"></div>
 
             <!-- Compact Stats Strip -->
-            <div class="home-quick-stats">
+            <div class="home-quick-stats home-anim" style="--d: 120ms;">
               <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeTab='My Quizzes';render();" class="home-quick-stat">
                 <span class="home-quick-stat-num">${activeQuizzes.length}</span>
                 <span class="home-quick-stat-label">${isFr ? 'Quiz' : 'Quizzes'}</span>
@@ -6806,24 +6814,8 @@
               </button>
             </div>
 
-            <!-- Quick Actions -->
-            <div id="home-suggestions-section" class="home-actions-row">
-              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(8);actions.handleNewQuiz();" class="home-action-chip is-primary">
-                <i class="fas fa-plus"></i><span>${isFr ? 'Nouveau' : 'New'}</span>
-              </button>
-              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeTab='AI Generator';render();" class="home-action-chip">
-                <i class="fas fa-wand-magic-sparkles"></i><span>${isFr ? 'IA' : 'AI'}</span>
-              </button>
-              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeTab='My Quizzes';render();" class="home-action-chip">
-                <i class="fas fa-folder-open"></i><span>${isFr ? 'Quiz' : 'Quizzes'}</span>
-              </button>
-              <button type="button" onclick="if(navigator.vibrate)navigator.vibrate(6);state.activeTab='Student Reports';render();" class="home-action-chip">
-                <i class="fas fa-chart-bar"></i><span>${isFr ? 'Rapports' : 'Reports'}</span>
-              </button>
-            </div>
-
             <!-- Recent Quizzes -->
-            <div class="home-recent-section">
+            <div class="home-recent-section home-anim" style="--d: 180ms;">
               <div class="home-recent-header">
                 <span>${isFr ? 'Récents' : 'Recent'}</span>
                 ${activeQuizzes.length > 0 ? `<button type="button" onclick="state.activeTab='My Quizzes';render();" class="home-recent-all">${isFr ? 'Tout voir' : 'See all'}</button>` : ''}
